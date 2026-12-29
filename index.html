@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Juan Steven Ruiz García | Carros, Café, Madera, Video & Web en Bogotá</title>
+  <meta
+    name="description"
+    content="Portafolio de Juan Steven Ruiz García en Bogotá D.C.: carros con historia, fotografía y detailing, eventos, arte, madera hecha a mano, videos para redes (a pulso y con IA), Webflow y Antigravity."
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            titan: '#0A0A0A',
+            steel: {
+              900: '#121417',
+              800: '#1A1D20',
+              700: '#2A2E33',
+              600: '#3A4047',
+            },
+            copper: {
+              DEFAULT: '#C07A4B',
+              light: '#D99364',
+              dark: '#965A32',
+            },
+            cold: '#DCE8F5',
+            olive: {
+              DEFAULT: '#3B4D38',
+              light: '#5B7656',
+              dark: '#232F21',
+            },
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'copper-glow': '0 0 30px -10px rgba(192, 122, 75, 0.45)',
+            'cold-glow': '0 0 28px -12px rgba(220, 232, 245, 0.3)',
+            'olive-glow': '0 0 26px -10px rgba(91, 118, 86, 0.4)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html,
+    body {
+      background-color: #0A0A0A;
+      color: #DCE8F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 1. Barra superior láser de progreso de lectura */
+    #scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 80;
+      background: rgba(220, 232, 245, 0.06);
+      pointer-events: none;
+    }
+    #scroll-progress {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #DCE8F5 0%, #D99364 60%, #C07A4B 100%);
+      box-shadow: 0 0 12px rgba(192, 122, 75, 0.75);
+      transition: width 0.06s linear;
+    }
+    #scroll-progress::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #DCE8F5;
+      box-shadow: 0 0 10px 2px rgba(217, 147, 100, 0.95);
+    }
+
+    /* Grilla técnica sutil con deriva ambiental */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(220, 232, 245, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 232, 245, 0.038) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+
+    /* Destellos ambientales animados */
+    @keyframes orb-drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+    }
+    @keyframes orb-drift-alt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 22px, 0) scale(1.08); }
+    }
+    .ambient-orb {
+      animation: orb-drift 11s ease-in-out infinite;
+      will-change: transform;
+    }
+    .ambient-orb-alt {
+      animation: orb-drift-alt 14s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Glassmorphism */
+    .nav-glass {
+      background: rgba(10, 10, 10, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220, 232, 245, 0.08);
+    }
+
+    .bottom-nav-glass {
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(220, 232, 245, 0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* 2. Tarjeta industrial con reflejo spotlight (Desktop) + barrido rim-light (Móvil) */
+    .card-industrial {
+      position: relative;
+      background: linear-gradient(155deg, rgba(26, 29, 32, 0.94), rgba(14, 16, 19, 0.98));
+      border: 1px solid rgba(220, 232, 245, 0.09);
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+    .card-industrial::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(220, 232, 245, 0.12),
+        rgba(192, 122, 75, 0.08) 38%,
+        transparent 72%
+      );
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card-industrial:hover::before {
+        opacity: 1;
+      }
+      .card-industrial:hover {
+        border-color: rgba(192, 122, 75, 0.55);
+        box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.9), 0 0 28px -10px rgba(192, 122, 75, 0.28);
+      }
+    }
+
+    /* Barrido diagonal de luz en móvil cuando la tarjeta entra en foco */
+    @keyframes rim-sheen {
+      0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      25% { opacity: 0.7; }
+      100% { transform: translateX(240%) skewX(-20deg); opacity: 0; }
+    }
+    .sheen-host {
+      overflow: hidden;
+    }
+    .sheen-host::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: 0;
+      width: 45%;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(220, 232, 245, 0.13),
+        rgba(192, 122, 75, 0.14),
+        transparent
+      );
+      transform: translateX(-140%) skewX(-20deg);
+      opacity: 0;
+      z-index: 3;
+    }
+    .sheen-host.sheen-active::after {
+      animation: rim-sheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Línea luminosa superior sutil */
+    .light-bar-6000k {
+      background: linear-gradient(90deg, transparent, rgba(220, 232, 245, 0.6), rgba(192, 122, 75, 0.78), transparent);
+      height: 1px;
+    }
+
+    /* 3. Texto rotativo del Hero + cursor cobre */
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: #D99364;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      animation: cursor-blink 0.9s infinite;
+    }
+    #hero-rotator {
+      display: inline-block;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    #hero-rotator.is-switching {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    /* 4. Cinta dinámica (Kinetic Marquee Ticker) */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Animaciones de aparición suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 5. Cascada dinámica al filtrar galería y reels */
+    @keyframes card-pop {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .filter-enter {
+      animation: card-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    /* 6. Mini ecualizador animado cuando un Reel está sonando */
+    @keyframes eq-bounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-indicator {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-indicator span {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      border-radius: 2px;
+      background: #D99364;
+      transform-origin: bottom;
+      animation: eq-bounce 0.8s ease-in-out infinite;
+    }
+    .eq-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+      animation-duration: 0.65s;
+    }
+    .eq-indicator span:nth-child(3) {
+      animation-delay: 0.38s;
+      animation-duration: 0.9s;
+    }
+
+    /* 7. Línea de tiempo viva conectada al scroll */
+    #timeline-fill {
+      height: 0%;
+      background: linear-gradient(180deg, #DCE8F5 0%, #D99364 55%, #C07A4B 100%);
+      box-shadow: 0 0 14px rgba(192, 122, 75, 0.7);
+      transition: height 0.08s linear;
+    }
+    .timeline-node {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease,
+                  background-color 0.35s ease;
+    }
+    .timeline-node.is-lit {
+      transform: translate(-50%, 0) scale(1.14);
+      border-color: #DCE8F5;
+      box-shadow: 0 0 22px rgba(217, 147, 100, 0.85), 0 0 0 6px rgba(192, 122, 75, 0.16);
+    }
+    @media (max-width: 767px) {
+      .timeline-node.is-lit {
+        transform: scale(1.18);
+      }
+    }
+
+    /* Ocultar scrollbar en tiras horizontales móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ocultos por filtro */
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Comparador Antes / Después */
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #C07A4B;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 16px rgba(192, 122, 75, 0.9);
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: rgba(10, 10, 10, 0.9);
+      border: 2px solid #D99364;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #DCE8F5;
+      pointer-events: none;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), 0 0 18px rgba(192, 122, 75, 0.4);
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+      z-index: 20;
+    }
+
+    /* Botón activo de navegación inferior móvil */
+    .bottom-nav-link.is-active {
+      color: #D99364;
+    }
+    .bottom-nav-link.is-active .bn-pill {
+      background: rgba(192, 122, 75, 0.18);
+      border-color: rgba(192, 122, 75, 0.5);
+    }
+
+    /* Scrollbar desktop */
+    @media (min-width: 768px) {
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0A0A;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2A2E33;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #C07A4B;
+      }
+    }
+
+    /* Offset de anclas para header fijo */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Respeto a usuarios con movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb,
+      .ambient-orb-alt,
+      .marquee-track,
+      .typing-cursor,
+      .eq-indicator span,
+      .sheen-host.sheen-active::after,
+      .filter-enter {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased pb-24 md:pb-0 selection:bg-copper/30 selection:text-cold">
+
+  <!-- Barra láser de progreso de lectura -->
+  <div id="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress"></div>
+  </div>
+
+  <!-- Barra de Navegación Superior -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-lg border border-cold/20 bg-steel-800 flex items-center justify-center group-hover:border-copper transition-colors">
+          <span class="font-display font-bold text-sm tracking-wider text-copper">JR</span>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-semibold text-sm tracking-wide text-cold">JUAN RUIZ</span>
+          <span class="text-[10px] tracking-[0.18em] uppercase text-cold/50 mt-1">Bogotá · D.C.</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-cold/75">
+        <a href="#portafolio" class="hover:text-copper transition-colors">Mis fotos</a>
+        <a href="#reels" class="hover:text-copper transition-colors">Videos y Reels</a>
+        <a href="#desarrollo-web" class="hover:text-copper transition-colors">Webflow y Antigravity</a>
+        <a href="#documentos" class="hover:text-copper transition-colors">Archivos</a>
+        <a href="#evolucion" class="hover:text-copper transition-colors">Mi historia</a>
+        <a href="#contacto" class="hover:text-copper transition-colors">Hablemos</a>
+      </nav>
+
+      <!-- CTA + Menú móvil -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="#contacto"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-copper text-titan font-display font-semibold text-xs uppercase tracking-wider hover:bg-copper-light active:scale-95 transition-all shadow-copper-glow"
+        >
+          <span>Escríbeme</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          class="lg:hidden w-10 h-10 rounded-lg border border-cold/15 bg-steel-800/70 text-cold/85 flex items-center justify-center hover:border-copper hover:text-copper active:scale-95 transition-all"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable Tablet/Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-cold/10 bg-titan/96 backdrop-blur-xl">
+      <div class="px-4 py-4 grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#autostudio-lab" class="mobile-link px-3 py-2.5 rounded-lg bg-steel-800/60 border border-cold/10 text-cold/85 hover:border-copper active:scale-[0.98] transition-all">Antes y después</a>
+        <a href="#portafolio" class="mobile-link px-3 py-2.5 rounded-lg bg-steel-800/60 border border-cold/10 text-cold/85 hover:border-copper active:scale-[0.98] transition-all">Mis fotos (25)</a>
+        <a href="#reels" class="mobile-link px-3 py-2.5 rounded-lg bg-steel-800/60 border border-cold/10 text-cold/85 hover:border-copper active:scale-[0.98] transition-all">Videos y Reels</a>
+        <a href="#desarrollo-web" class="mobile-link px-3 py-2.5 rounded-lg bg-steel-800/60 border border-cold/10 text-cold/85 hover:border-copper active:scale-[0.98] transition-all">Webflow &amp; Antigravity</a>
+        <a href="#documentos" class="mobile-link px-3 py-2.5 rounded-lg bg-steel-800/60 border border-cold/10 text-cold/85 hover:border-copper active:scale-[0.98] transition-all">Archivos (8)</a>
+        <a href="#evolucion" class="mobile-link px-3 py-2.5 rounded-lg bg-steel-800/60 border border-cold/10 text-cold/85 hover:border-copper active:scale-[0.98] transition-all">Mi historia</a>
+        <a
+          href="#contacto"
+          class="mobile-link col-span-2 mt-1 text-center py-3 rounded-lg bg-copper text-titan font-display font-semibold uppercase tracking-wider text-xs active:scale-[0.98] transition-all"
+        >
+          Conversemos sobre tu proyecto
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="relative min-h-[100svh] flex items-center pt-24 pb-12 sm:pt-28 sm:pb-14 overflow-hidden bg-tech-grid">
+      <!-- Destellos ambientales animados -->
+      <div class="ambient-orb pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-cold/10 blur-[130px]"></div>
+      <div class="ambient-orb-alt pointer-events-none absolute bottom-10 -right-24 w-[420px] h-[420px] rounded-full bg-copper/18 blur-[140px]"></div>
+      <div class="ambient-orb pointer-events-none absolute top-1/2 -left-32 w-[320px] h-[320px] rounded-full bg-olive/25 blur-[130px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Columna Principal -->
+          <div class="lg:col-span-7 reveal is-visible">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cold/15 bg-steel-800/80 mb-5">
+              <span class="w-2 h-2 rounded-full bg-copper animate-pulse"></span>
+              <span class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-cold/85">
+                Bogotá D.C. · Carros, buen café, madera, video y web
+              </span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[64px] tracking-tight leading-[1.03] text-cold">
+              Juan Steven<br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-cold via-cold to-copper-light">
+                Ruiz García
+              </span>
+            </h1>
+
+            <!-- Subtítulo dinámico rotativo -->
+            <p class="mt-4 font-display text-sm sm:text-base md:text-lg tracking-[0.03em] text-copper-light font-semibold leading-relaxed min-h-[2.4rem] sm:min-h-0">
+              <span class="text-cold/75 uppercase text-xs sm:text-sm tracking-[0.12em]">Carros con historia · </span>
+              <span id="hero-rotator">luz 6000K y detailing</span><span class="typing-cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="mt-4 text-sm sm:text-base lg:text-[17px] text-cold/74 max-w-2xl leading-relaxed font-light">
+              Qué bueno verte por aquí. Llevo más de 10 años moviéndome entre carros en Bogotá: aprendí a leer cómo cae la luz sobre una buena pintura, cuidé carros al detalle, manejé el patio de
+              <span class="text-cold font-medium">Autos 93</span> y hoy uno todo eso con
+              <span class="text-cold font-medium">madera artesanal</span>,
+              <span class="text-cold font-medium">café de origen</span>, videos para redes y páginas web que vengo armando entre
+              <span class="text-cold font-medium">Webflow</span> y <span class="text-cold font-medium">Antigravity</span>.
+              Entra sin afán y mira lo que he hecho.
+            </p>
+
+            <!-- Chips rápidos -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <a href="#portafolio" data-quick-filter="vehiculos" class="quick-jump px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium bg-steel-800/80 border border-cold/15 text-cold/85 hover:border-copper hover:text-copper-light active:scale-95 transition-all">
+                Carros y detailing
+              </a>
+              <a href="#reels" class="px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium bg-steel-800/80 border border-cold/15 text-cold/85 hover:border-copper hover:text-copper-light active:scale-95 transition-all">
+                Videos a pulso y con IA
+              </a>
+              <a href="#portafolio" data-quick-filter="madera" class="quick-jump px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium bg-olive-dark/90 border border-olive-light/40 text-cold/90 hover:border-copper active:scale-95 transition-all">
+                Madera y arte
+              </a>
+              <a href="#desarrollo-web" class="px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium bg-copper/15 border border-copper/40 text-copper-light hover:bg-copper hover:text-titan active:scale-95 transition-all">
+                Webflow y Antigravity
+              </a>
+            </div>
+
+            <!-- Botones principales -->
+            <div class="mt-7 flex flex-col sm:flex-row gap-3.5">
+              <a
+                href="#portafolio"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-copper text-titan font-display font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-copper-light active:scale-[0.98] transition-all shadow-copper-glow"
+              >
+                <span>Ver mis trabajos</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+              <a
+                href="#reels"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl border border-cold/20 bg-steel-800/60 text-cold font-display font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-copper hover:text-copper-light active:scale-[0.98] transition-all"
+              >
+                <span>Ver los Reels</span>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Mosaico real + En corto -->
+          <div class="lg:col-span-5 reveal is-visible" style="transition-delay: 120ms;">
+            <div class="card-industrial sheen-host rounded-2xl overflow-hidden relative" data-tilt="true">
+              <div class="light-bar-6000k absolute top-0 left-0 right-0 z-10"></div>
+
+              <div class="grid grid-cols-12 gap-1 bg-titan p-1">
+                <div class="col-span-7 aspect-[4/3] overflow-hidden rounded-lg relative group">
+                  <img
+                    src="./assets/img/veh-bmwm2-6000k.jpg"
+                    alt="BMW M2 Competition bajo luz fría 6000K"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-titan/80 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-2 left-2 text-[9px] font-display uppercase tracking-widest px-2 py-0.5 rounded bg-titan/80 border border-cold/20 text-cold">
+                    Luz 6000K
+                  </span>
+                </div>
+                <div class="col-span-5 aspect-[4/3] overflow-hidden rounded-lg relative group">
+                  <img
+                    src="./assets/img/garaje-interior-la76.jpg"
+                    alt="Idea interior de El Garaje Cultural La 76 en San Felipe"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-titan/80 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-2 left-2 text-[9px] font-display uppercase tracking-widest px-2 py-0.5 rounded bg-olive-dark/90 border border-olive-light/40 text-cold">
+                    La 76
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-cold/10">
+                  <span class="font-display text-[11px] uppercase tracking-[0.18em] text-cold/55">En corto · Mi resumen</span>
+                  <span class="font-display text-[11px] text-copper font-semibold">4.71° N · 74.07° W</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                  <div class="rounded-xl bg-steel-800/55 border border-cold/8 p-3.5">
+                    <p class="font-display text-xl sm:text-2xl font-bold text-cold">
+                      <span class="counter" data-target="10" data-prefix="+" data-suffix=" años">+10 años</span>
+                    </p>
+                    <p class="text-[11px] text-cold/60 mt-0.5">Entre carros y ruta</p>
+                  </div>
+                  <div class="rounded-xl bg-steel-800/55 border border-cold/8 p-3.5">
+                    <p class="font-display text-xl sm:text-2xl font-bold text-copper">
+                      Autos <span class="counter" data-target="93">93</span>
+                    </p>
+                    <p class="text-[11px] text-cold/60 mt-0.5">Donde fui Jefe de Patio</p>
+                  </div>
+                  <div class="rounded-xl bg-steel-800/55 border border-cold/8 p-3.5">
+                    <p class="font-display text-xl sm:text-2xl font-bold text-cold">
+                      <span class="counter" data-target="25" data-suffix="+">25+</span> fotos
+                    </p>
+                    <p class="text-[11px] text-cold/60 mt-0.5">Muestras reales mías</p>
+                  </div>
+                  <div class="rounded-xl bg-steel-800/55 border border-cold/8 p-3.5">
+                    <p class="font-display text-xl sm:text-2xl font-bold text-copper-light">
+                      <span class="counter" data-target="11">11</span> videos
+                    </p>
+                    <p class="text-[11px] text-cold/60 mt-0.5">A pulso y con IA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINTA DINÁMICA (KINETIC MARQUEE TICKER) -->
+    <div class="border-y border-cold/10 bg-steel-900/80 py-3.5 overflow-hidden relative" aria-hidden="true">
+      <div class="marquee-viewport">
+        <div id="marquee-track" class="marquee-track font-display text-xs sm:text-sm uppercase tracking-[0.2em] text-cold/65">
+          <div class="flex items-center gap-7 pr-7">
+            <span>Fotografía 6000K</span><span class="text-copper">✦</span>
+            <span>Detailing</span><span class="text-copper">✦</span>
+            <span>Autos 93</span><span class="text-copper">✦</span>
+            <span class="text-cold">El Garaje Cultural · La 76</span><span class="text-copper">✦</span>
+            <span>Madera Artesanal</span><span class="text-copper">✦</span>
+            <span>Reels con IA &amp; CapCut</span><span class="text-copper">✦</span>
+            <span class="text-copper-light">Webflow</span><span class="text-copper">✦</span>
+            <span class="text-copper-light">Antigravity</span><span class="text-copper">✦</span>
+            <span>Bogotá D.C.</span><span class="text-copper">✦</span>
+          </div>
+          <div class="flex items-center gap-7 pr-7">
+            <span>Fotografía 6000K</span><span class="text-copper">✦</span>
+            <span>Detailing</span><span class="text-copper">✦</span>
+            <span>Autos 93</span><span class="text-copper">✦</span>
+            <span class="text-cold">El Garaje Cultural · La 76</span><span class="text-copper">✦</span>
+            <span>Madera Artesanal</span><span class="text-copper">✦</span>
+            <span>Reels con IA &amp; CapCut</span><span class="text-copper">✦</span>
+            <span class="text-copper-light">Webflow</span><span class="text-copper">✦</span>
+            <span class="text-copper-light">Antigravity</span><span class="text-copper">✦</span>
+            <span>Bogotá D.C.</span><span class="text-copper">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. COMPARADOR ANTES / DESPUÉS -->
+    <section id="autostudio-lab" class="py-16 sm:py-24 bg-steel-900/45 border-b border-cold/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-px bg-copper"></span>
+              <span class="font-display text-xs uppercase tracking-[0.2em] text-copper font-semibold">
+                Antes y después · Luz e IA
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-cold tracking-tight leading-tight">
+              Mueve la barra y mira el cambio: de foto rápida en la calle a luz de estudio
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-cold/68 leading-relaxed">
+              En Bogotá nadie confía en el típico aviso que dice «como nuevo» con malas fotos. Aquí puedes arrastrar con el dedo para ver cómo cambia un carro cuando le trabajamos la luz, el fondo y los reflejos sin esconder lo que es.
+            </p>
+          </div>
+
+          <div class="flex gap-2 shrink-0">
+            <button
+              type="button"
+              data-ba-case="x6m"
+              class="ba-tab active px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-semibold bg-copper text-titan active:scale-95 transition-all"
+            >
+              BMW X6 M
+            </button>
+            <button
+              type="button"
+              data-ba-case="sedan"
+              class="ba-tab px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-cold/15 bg-steel-800/80 text-cold/75 hover:border-copper hover:text-cold active:scale-95 transition-all"
+            >
+              Sedán de calle
+            </button>
+          </div>
+        </div>
+
+        <div class="card-industrial sheen-host rounded-2xl p-3 sm:p-4 reveal">
+          <div class="ba-container aspect-[16/10] sm:aspect-[16/9] lg:max-h-[540px] w-full rounded-xl bg-titan">
+            <img
+              id="ba-img-before"
+              src="./assets/img/ba-x6m-before.jpg"
+              alt="Antes: BMW X6 M en toma exterior cruda"
+              class="w-full h-full object-cover"
+              draggable="false"
+            />
+            <div id="ba-after-wrap" class="ba-after-wrap">
+              <img
+                id="ba-img-after"
+                src="./assets/img/ba-x6m-after.jpg"
+                alt="Después: BMW X6 M en estudio con luz 6000K y cobre"
+                class="w-full h-full object-cover"
+                draggable="false"
+              />
+            </div>
+
+            <span class="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-titan/85 backdrop-blur border border-cold/20 text-[10px] sm:text-xs font-display uppercase tracking-widest text-cold/90">
+              Antes · En la calle
+            </span>
+            <span class="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-copper/95 text-[10px] sm:text-xs font-display uppercase tracking-widest text-titan font-semibold">
+              Después · Estudio IA
+            </span>
+
+            <div id="ba-divider" class="ba-divider"></div>
+            <div id="ba-handle" class="ba-handle" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+              </svg>
+            </div>
+
+            <input
+              id="ba-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Comparar antes y después"
+              class="ba-range"
+            />
+          </div>
+          <div class="mt-3 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-cold/65">
+            <p id="ba-caption">
+              <strong class="text-cold">BMW X6 M Competition:</strong> Así pasa de un parqueadero gris nublado a un estudio industrial <span class="text-copper">Terminal Titan</span> con luz fría 6000K y acentos en cobre.
+            </p>
+            <span class="font-display text-[10px] uppercase tracking-widest text-copper/85 shrink-0">← Arrastra con el dedo →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GALERÍA EN FOTOS (25 MUESTRAS REALES) -->
+    <section id="portafolio" class="py-16 sm:py-24 relative overflow-hidden">
+      <div class="ambient-orb pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-copper/10 blur-[150px]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-copper/35 bg-copper/10 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-copper"></span>
+            <span class="font-display text-[11px] uppercase tracking-[0.18em] text-copper font-semibold">
+              Mi trabajo en fotos · Sin filtros raros
+            </span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-cold tracking-tight leading-[1.08]">
+            De carros en el patio a eventos, arte y madera
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-cold/72 leading-relaxed">
+            A un buen café, a un mueble en madera y a un carro bien tenido los une lo mismo: se nota cuando alguien les metió cariño y detalle. Filtra por tema o toca cualquier foto para verla en grande y leer la historia detrás.
+          </p>
+        </div>
+
+        <!-- Filtros deslizables en móvil -->
+        <div class="mt-7 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div id="gallery-filters" class="flex overflow-x-auto no-scrollbar snap-x gap-2 pb-2">
+            <button data-filter="todos" class="filter-btn snap-start shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-semibold bg-copper text-titan active:scale-95 transition-all">
+              Todo <span class="ml-1 opacity-75">(25)</span>
+            </button>
+            <button data-filter="vehiculos" class="filter-btn snap-start shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-cold/15 bg-steel-800/80 text-cold/75 hover:border-copper hover:text-cold active:scale-95 transition-all">
+              Carros <span class="ml-1 opacity-60">(11)</span>
+            </button>
+            <button data-filter="eventos" class="filter-btn snap-start shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-cold/15 bg-steel-800/80 text-cold/75 hover:border-copper hover:text-cold active:scale-95 transition-all">
+              Eventos y ferias <span class="ml-1 opacity-60">(5)</span>
+            </button>
+            <button data-filter="arte" class="filter-btn snap-start shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-cold/15 bg-steel-800/80 text-cold/75 hover:border-copper hover:text-cold active:scale-95 transition-all">
+              Arte y La 76 <span class="ml-1 opacity-60">(6)</span>
+            </button>
+            <button data-filter="madera" class="filter-btn snap-start shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-cold/15 bg-steel-800/80 text-cold/75 hover:border-copper hover:text-cold active:scale-95 transition-all">
+              Madera hecha a mano <span class="ml-1 opacity-60">(3)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 4. VIDEOS Y REELS: A PULSO vs. CON IA -->
+    <section id="reels" class="py-16 sm:py-24 bg-steel-900/60 border-y border-cold/5 relative overflow-hidden">
+      <div class="ambient-orb-alt pointer-events-none absolute -top-20 right-0 w-[400px] h-[300px] rounded-full bg-copper/12 blur-[140px]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-px bg-copper"></span>
+              <span class="font-display text-xs uppercase tracking-[0.2em] text-copper font-semibold">
+                Videos para redes · 9:16 y 16:9
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl text-cold tracking-tight leading-[1.08]">
+              Cuándo edito a mano y cuándo le meto IA
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-cold/72 leading-relaxed">
+              No todo necesita inteligencia artificial, ni todo hay que hacerlo lento. Aquí están las dos caras de lo que hago para redes: tomas reales cortadas a pulso en <span class="text-cold font-medium">CapCut</span> o cámara en vivo, y Reels armados con <span class="text-cold font-medium">IA, código y voz generada</span> cuando buscamos otro nivel de impacto.
+            </p>
+          </div>
+
+          <div id="reel-filters" class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+            <button data-reel-filter="todos" class="reel-filter-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-semibold bg-copper text-titan active:scale-95 transition-all">
+              Todos <span class="ml-1 opacity-75">(11)</span>
+            </button>
+            <button data-reel-filter="ia" class="reel-filter-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-copper/35 bg-copper/10 text-copper-light hover:bg-copper hover:text-titan active:scale-95 transition-all">
+              Con IA <span class="ml-1 opacity-75">(5)</span>
+            </button>
+            <button data-reel-filter="normal" class="reel-filter-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-medium border border-cold/20 bg-steel-800/80 text-cold/80 hover:border-cold hover:text-cold active:scale-95 transition-all">
+              A pulso y cámara <span class="ml-1 opacity-65">(6)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparativa directa en lenguaje cotidiano -->
+        <div class="mt-8 grid sm:grid-cols-2 gap-4 reveal">
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-copper/14 to-steel-800/70 border border-copper/30">
+            <div class="flex items-center gap-2.5 text-copper-light font-display text-xs uppercase tracking-widest font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
+              </svg>
+              <span>Cuándo le meto IA</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-cold/76 leading-relaxed">
+              Cuando queremos que el ojo no se despegue de la pantalla: comparativos con datos en movimiento hechos por código (HyperFrames), escenas de efectos visuales con Flow/Veo, voz colombiana generada al segundo exacto y empaques cobrando vida sobre madera.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-cold/9 to-steel-800/70 border border-cold/20">
+            <div class="flex items-center gap-2.5 text-cold font-display text-xs uppercase tracking-widest font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+              <span>Cuándo me voy a pulso y cámara real</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-cold/76 leading-relaxed">
+              Cuando manda lo auténtico: cortar al ritmo de la música en CapCut, grabar un comercial real en la calle, caminar un local en primera persona para mostrarlo tal cual es o traer el ambiente vivo de una feria como ExpoCafé 2026.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center justify-between md:hidden text-[11px] font-display uppercase tracking-widest text-cold/50">
+          <span>Desliza para ver más</span>
+          <span class="text-copper">Reels →</span>
+        </div>
+
+        <div
+          id="reels-grid"
+          class="mt-3 md:mt-8 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5"
+        ></div>
+      </div>
+    </section>
+
+    <!-- 5. WEBFLOW & ANTIGRAVITY -->
+    <section id="desarrollo-web" class="py-16 sm:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-8 h-px bg-copper"></span>
+            <span class="font-display text-xs uppercase tracking-[0.2em] text-copper font-semibold">
+              Páginas web &amp; herramientas propias
+            </span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-cold tracking-tight leading-[1.08]">
+            Lo que he aprendido en Webflow y lo que vengo armando en Antigravity
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-cold/72 leading-relaxed">
+            Hace un tiempo empecé a meterme de lleno en el mundo web para no quedarme solo en la idea. En <span class="text-cold font-medium">Webflow</span> entendí cómo ordenar bien una página por dentro y hacer que se vea impecable en el celular; y trabajando mano a mano con <span class="text-cold font-medium">Antigravity</span> ya pasé a construir tableros reales, fichas con QR, recorridos 3D y simuladores completos.
+          </p>
+        </div>
+
+        <!-- Bloque A: Webflow -->
+        <div class="mt-12 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-cold flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#146EF5]/20 border border-[#146EF5]/45 text-[#66A3FF] font-bold text-sm">W</span>
+              <span>Lo que me quedó claro trabajando en Webflow</span>
+            </h3>
+            <span class="text-[11px] font-display uppercase tracking-widest text-cold/45">Orden visual → código limpio</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-industrial sheen-host rounded-2xl p-5" data-tilt="true">
+              <span class="font-display text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">01 · La base</span>
+              <h4 class="font-display font-semibold text-base sm:text-lg text-cold mt-2">
+                Ordenar las cajas antes de decorar
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Primero armar bien secciones, contenedores y grillas con clases limpias y colores globales. Así la página no se desarma cuando hay que cambiar algo rápido.
+              </p>
+            </div>
+
+            <div class="card-industrial sheen-host rounded-2xl p-5" data-tilt="true">
+              <span class="font-display text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">02 · Celular</span>
+              <h4 class="font-display font-semibold text-base sm:text-lg text-cold mt-2">
+                Pensar primero en el celular (y en el pulgar)
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Casi todo el mundo abre el link desde Instagram o WhatsApp en el teléfono. Por eso reviso cada tamaño de pantalla para que los botones queden cómodos y nada se salga del borde.
+              </p>
+            </div>
+
+            <div class="card-industrial sheen-host rounded-2xl p-5" data-tilt="true">
+              <span class="font-display text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">03 · Catálogos</span>
+              <h4 class="font-display font-semibold text-base sm:text-lg text-cold mt-2">
+                Plantillas dinámicas tipo CMS
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Estructurar la info como colecciones para no repetir diseño: sirve igual para una vitrina de carros con Ficha de Origen, un catálogo de cafés o una galería con filtros.
+              </p>
+            </div>
+
+            <div class="card-industrial sheen-host rounded-2xl p-5" data-tilt="true">
+              <span class="font-display text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">04 · Movimiento</span>
+              <h4 class="font-display font-semibold text-base sm:text-lg text-cold mt-2">
+                Animaciones con sentido, no por llenar
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Mezclar lo visual de Webflow con retoques propios en HTML, CSS y JS para lograr efectos suaves al bajar, transiciones claras y que la página cargue rápido.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque B: Antigravity -->
+        <div class="mt-14 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-cold flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-copper/20 border border-copper/45 text-copper-light font-bold text-sm">AG</span>
+              <span>Lo que vengo armando mano a mano con Antigravity</span>
+            </h3>
+            <span class="text-[11px] font-display uppercase tracking-widest text-cold/45">Ideas que ya funcionan</span>
+          </div>
+
+          <!-- 4 Capturas reales clicables -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <figure
+              class="card-industrial sheen-host rounded-xl overflow-hidden cursor-pointer group zoomable-ui"
+              data-tilt="true"
+              data-img="./assets/img/web-bdp-tablero.jpg"
+              data-title="Tablero de carros en La 76 (BDP)"
+              data-tag="Hecho con Antigravity"
+              data-year="La 76 · San Felipe"
+              data-desc="Lo armé para ver en una sola pantalla qué carro está en fotos, cuál listo para entrega especial, cuál en alistamiento y cuál en consignación virtual, con alerta automática si un carro lleva muchos días en vitrina."
+            >
+              <div class="aspect-[16/10] bg-steel-800 overflow-hidden">
+                <img src="./assets/img/web-bdp-tablero.jpg" alt="Tablero BDP para controlar carros en La 76" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              </div>
+              <figcaption class="p-3.5">
+                <p class="font-display text-xs font-semibold text-cold">Tablero BDP en vivo</p>
+                <p class="text-[11px] text-cold/58 mt-0.5">Cuántos días lleva cada carro</p>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="card-industrial sheen-host rounded-xl overflow-hidden cursor-pointer group zoomable-ui"
+              data-tilt="true"
+              data-img="./assets/img/web-bdp-ficha-qr.jpg"
+              data-title="Ficha de Origen con tarjeta QR"
+              data-tag="Sistema Web + QR"
+              data-year="BDP · La 76"
+              data-desc="Inspirado en las bolsas de café de especialidad: cada carro tiene su historia honesta en tres líneas, peritaje claro, desgaste real y un QR listo para pegar en el vidrio y contar cuánta gente lo escanea."
+            >
+              <div class="aspect-[16/10] bg-steel-800 overflow-hidden">
+                <img src="./assets/img/web-bdp-ficha-qr.jpg" alt="Ficha de Origen y QR para parabrisas" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              </div>
+              <figcaption class="p-3.5">
+                <p class="font-display text-xs font-semibold text-cold">Ficha de Origen y QR</p>
+                <p class="text-[11px] text-cold/58 mt-0.5">Cuentas claras en el vidrio</p>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="card-industrial sheen-host rounded-xl overflow-hidden cursor-pointer group zoomable-ui"
+              data-tilt="true"
+              data-img="./assets/img/web-simulacion-montecarlo.jpg"
+              data-title="Cuentas reales antes de firmar La 76"
+              data-tag="Simulador financiero"
+              data-year="144 escenarios · 5.000 corridas"
+              data-desc="Antes de lanzarnos a firmar arriendo en la Calle 76, corrimos 144 escenarios y 5.000 simulaciones para ver con cabeza fría cuántos carros y aliados hacen que el local sea sano de verdad."
+            >
+              <div class="aspect-[16/10] bg-steel-800 overflow-hidden">
+                <img src="./assets/img/web-simulacion-montecarlo.jpg" alt="Gráficas de simulación financiera para La 76" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              </div>
+              <figcaption class="p-3.5">
+                <p class="font-display text-xs font-semibold text-cold">Simulador de 144 escenarios</p>
+                <p class="text-[11px] text-cold/58 mt-0.5">Números claros antes de invertir</p>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="card-industrial sheen-host rounded-xl overflow-hidden cursor-pointer group zoomable-ui"
+              data-tilt="true"
+              data-img="./assets/img/web-app-movil-la76.jpg"
+              data-title="Recorrido móvil de La 76 en 7 pasos"
+              data-tag="App móvil · Three.js"
+              data-year="San Felipe · Bogotá"
+              data-desc="Una página pensada para abrirse desde el celular y mostrarle a aliados o curiosos cómo se viviría la casa compartida: entras por el café, ves los carros, la barbería en cristal y la oficina de cierre."
+            >
+              <div class="aspect-[16/10] bg-steel-800 overflow-hidden">
+                <img src="./assets/img/web-app-movil-la76.jpg" alt="Recorrido móvil paso a paso de La 76" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              </div>
+              <figcaption class="p-3.5">
+                <p class="font-display text-xs font-semibold text-cold">App paso a paso de La 76</p>
+                <p class="text-[11px] text-cold/58 mt-0.5">Para caminar la idea en celular</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 6 Proyectos en sencillo -->
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <article class="card-industrial sheen-host rounded-2xl p-5 sm:p-6" data-tilt="true">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded bg-copper/15 text-copper border border-copper/30">Carros + QR</span>
+                <span class="text-[11px] text-cold/45 font-display">HTML · JS · QR</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-cold">BDP · Control de Origen</h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Un tablero para saber cuántos días lleva cada carro en La 76, calcular la comisión real que queda libre y sacar su tarjeta QR en minutos apoyado por 5 asistentes de IA.
+              </p>
+            </article>
+
+            <article class="card-industrial sheen-host rounded-2xl p-5 sm:p-6" data-tilt="true">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded bg-olive-dark text-cold border border-olive-light/40">3D y números</span>
+                <span class="text-[11px] text-cold/45 font-display">Three.js · CSV</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-cold">La 76 · Recorrido 3D y Simulador</h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Antes de firmar arriendo en la 76 hicimos un recorrido 3D para caminar el local de 125 m² desde el celular y 144 escenarios financieros para pisar sobre seguro.
+              </p>
+            </article>
+
+            <article class="card-industrial sheen-host rounded-2xl p-5 sm:p-6" data-tilt="true">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded bg-copper/15 text-copper border border-copper/30">Madera y 3D</span>
+                <span class="text-[11px] text-cold/45 font-display">React · Vite</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-cold">MDP Studio · Muebles a medida</h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Una app para diseñar muebles en madera en 3D (incluso dictando por voz), calcular cómo cortar el tablero de 2440×2150 mm sin desperdiciar material y cotizar de una.
+              </p>
+            </article>
+
+            <article class="card-industrial sheen-host rounded-2xl p-5 sm:p-6" data-tilt="true">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded bg-steel-700 text-cold/85 border border-cold/15">Vitrina web</span>
+                <span class="text-[11px] text-cold/45 font-display">React · Tailwind</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-cold">SAY Autos Bogotá y AutoShoot Pro</h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Catálogo web responsivo con fichas claras por vehículo y un prototipo propio para pasar fotos tomadas en la calle a estética limpia de vitrina.
+              </p>
+            </article>
+
+            <article class="card-industrial sheen-host rounded-2xl p-5 sm:p-6" data-tilt="true">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded bg-olive-dark text-cold border border-olive-light/40">Café y QR</span>
+                <span class="text-[11px] text-cold/45 font-display">Apps Script</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-cold">Origen &amp; Alquimia QR + Tayrona Fit</h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Páginas rápidas para escanear desde un empaque o entrar desde Instagram, dejar datos en 30 segundos, girar una ruleta de premios y mandar todo directo a Google Sheets.
+              </p>
+            </article>
+
+            <article class="card-industrial sheen-host rounded-2xl p-5 sm:p-6" data-tilt="true">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded bg-copper/15 text-copper border border-copper/30">Video por código</span>
+                <span class="text-[11px] text-cold/45 font-display">HyperFrames · MCP</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-cold">Fábrica de Reels e investigación</h4>
+              <p class="mt-2 text-xs sm:text-sm text-cold/68 leading-relaxed">
+                Un flujo que une apuntes e investigación en NotebookLM con generación de escenas en Flow y armado de Reels 9:16 por código listos para subir a redes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DOCUMENTOS ABIERTOS -->
+    <section id="documentos" class="py-16 sm:py-24 bg-steel-900/55 border-y border-cold/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-8 h-px bg-copper"></span>
+            <span class="font-display text-xs uppercase tracking-[0.2em] text-copper font-semibold">
+              Archivos abiertos · PDF y presentaciones
+            </span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cold tracking-tight">
+            Estudios, planes y catálogos que he trabajado
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-cold/72 leading-relaxed">
+            Detrás de las fotos y los videos siempre hay números, guiones e investigación. Si quieres chismosear cómo armo una estrategia o un estudio de mercado, aquí puedes abrir los archivos reales.
+          </p>
+        </div>
+
+        <div id="docs-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal"></div>
+      </div>
+    </section>
+
+    <!-- 7. MI HISTORIA (LÍNEA DE TIEMPO VIVA CONECTADA AL SCROLL) -->
+    <section id="evolucion" class="py-16 sm:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-8 h-px bg-copper"></span>
+            <span class="font-display text-xs uppercase tracking-[0.2em] text-copper font-semibold">
+              Mi recorrido
+            </span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cold tracking-tight">
+            Cómo llegué hasta acá (paso a paso)
+          </h2>
+          <p class="mt-3 text-cold/68 text-sm sm:text-base leading-relaxed">
+            Nada de esto salió de la noche a la mañana. Cada etapa me dejó algo que hoy uso a diario: aprender a ver la luz, cuidar cada centímetro de pintura, llevar el ritmo de un patio real y hoy juntar creatividad con web e IA.
+          </p>
+        </div>
+
+        <div id="timeline-wrapper" class="mt-12 relative pl-7 md:pl-0">
+          <!-- Riel base -->
+          <div class="absolute left-2.5 md:left-1/2 top-0 bottom-0 w-[2px] bg-cold/12 md:-translate-x-1/2 rounded-full overflow-hidden">
+            <div id="timeline-fill"></div>
+          </div>
+
+          <div class="space-y-6 md:space-y-12">
+            <!-- Paso 1 -->
+            <div class="relative grid md:grid-cols-2 gap-4 md:gap-12 items-center reveal">
+              <div class="md:text-right">
+                <div class="card-industrial sheen-host rounded-2xl p-5 sm:p-7" data-tilt="true">
+                  <span class="font-display text-[11px] uppercase tracking-widest text-copper font-semibold">01 · Primero el ojo</span>
+                  <h3 class="font-display font-bold text-xl text-cold mt-1.5">Aprender a mirar la luz en los carros</h3>
+                  <p class="mt-2.5 text-sm text-cold/68 leading-relaxed">
+                    Empecé fotografiando carros y entendiendo por qué una barra de luz fría 6000K o el sol de las cinco de la tarde en Bogotá pueden cambiar por completo la forma de un diseño.
+                  </p>
+                </div>
+              </div>
+              <div class="timeline-node absolute -left-[25px] md:left-1/2 top-6 md:top-auto md:-translate-x-1/2 w-5 h-5 md:w-9 md:h-9 rounded-full bg-titan border-2 border-copper flex items-center justify-center">
+                <span class="w-2 h-2 rounded-full bg-cold"></span>
+              </div>
+              <div class="hidden md:block pl-8">
+                <span class="font-display text-xs uppercase tracking-[0.2em] text-cold/40">El arranque</span>
+                <p class="font-display text-lg text-cold/75 mt-1">Leer la forma, la sombra y el reflejo antes de disparar.</p>
+              </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="relative grid md:grid-cols-2 gap-4 md:gap-12 items-center reveal">
+              <div class="hidden md:block text-right pr-8">
+                <span class="font-display text-xs uppercase tracking-[0.2em] text-cold/40">Lávalo en Casa · 1 año</span>
+                <p class="font-display text-lg text-cold/75 mt-1">Ojo fino para los detalles que casi nadie nota.</p>
+              </div>
+              <div class="timeline-node absolute -left-[25px] md:left-1/2 top-6 md:top-auto md:-translate-x-1/2 w-5 h-5 md:w-9 md:h-9 rounded-full bg-titan border-2 border-cold/50 flex items-center justify-center">
+                <span class="w-2 h-2 rounded-full bg-copper"></span>
+              </div>
+              <div>
+                <div class="card-industrial sheen-host rounded-2xl p-5 sm:p-7" data-tilt="true">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display text-[11px] uppercase tracking-widest text-copper font-semibold">02 · Manos a la pintura</span>
+                    <span class="text-[11px] text-cold/45 font-display">1 año</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-cold mt-1.5">Detailing y corrección de pintura</h3>
+                  <p class="mt-2.5 text-sm text-cold/68 leading-relaxed">
+                    Trabajé un año en <span class="text-cold font-medium">Lávalo en Casa</span> corrigiendo barnices, quitando microrayones y aplicando cerámicos. Ahí entendí de verdad cuándo un carro está bien cuidado.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="relative grid md:grid-cols-2 gap-4 md:gap-12 items-center reveal">
+              <div class="md:text-right">
+                <div class="card-industrial sheen-host rounded-2xl p-5 sm:p-7" data-tilt="true">
+                  <div class="flex items-center md:justify-end gap-2">
+                    <span class="text-[11px] text-cold/45 font-display">2022 · 2024–2026</span>
+                    <span class="font-display text-[11px] uppercase tracking-widest text-copper font-semibold">03 · El patio real</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-cold mt-1.5">Jefe de Patio en Autos 93</h3>
+                  <p class="mt-2.5 text-sm text-cold/68 leading-relaxed">
+                    En <span class="text-cold font-medium">Autos 93</span> me tocó coordinar logística, organizar la vitrina, sacar las fotos de inventario y atender gente de frente en Bogotá. Ahí es donde el detalle se vuelve confianza.
+                  </p>
+                </div>
+              </div>
+              <div class="timeline-node absolute -left-[25px] md:left-1/2 top-6 md:top-auto md:-translate-x-1/2 w-5 h-5 md:w-9 md:h-9 rounded-full bg-titan border-2 border-copper flex items-center justify-center">
+                <span class="w-2 h-2 rounded-full bg-cold"></span>
+              </div>
+              <div class="hidden md:block pl-8">
+                <span class="font-display text-xs uppercase tracking-[0.2em] text-cold/40">Bogotá D.C.</span>
+                <p class="font-display text-lg text-cold/75 mt-1">Ponerle orden y cara honesta al negocio de los usados.</p>
+              </div>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="relative grid md:grid-cols-2 gap-4 md:gap-12 items-center reveal">
+              <div class="hidden md:block text-right pr-8">
+                <span class="font-display text-xs uppercase tracking-[0.2em] text-cold/40">Hoy · 2026</span>
+                <p class="font-display text-lg text-cold/75 mt-1">Todo en una misma mesa: carros, café, madera y código.</p>
+              </div>
+              <div class="timeline-node absolute -left-[25px] md:left-1/2 top-6 md:top-auto md:-translate-x-1/2 w-5 h-5 md:w-9 md:h-9 rounded-full bg-copper border-2 border-cold flex items-center justify-center">
+                <span class="w-2 h-2 rounded-full bg-titan"></span>
+              </div>
+              <div>
+                <div class="card-industrial sheen-host rounded-2xl p-5 sm:p-7 border-copper/45" data-tilt="true">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display text-[11px] uppercase tracking-widest text-copper font-semibold">04 · Hoy</span>
+                    <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-copper/15 text-copper border border-copper/30">En curso</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-cold mt-1.5">BDP, La 76, Reels, Webflow y Antigravity</h3>
+                  <p class="mt-2.5 text-sm text-cold/68 leading-relaxed">
+                    Hoy acompaño ventas con transparencia, sigo soñando y aterrizando <span class="text-cold font-medium">El Garaje Cultural · La 76</span>, produzco Reels a pulso y con IA, y armo páginas y herramientas web útiles.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FORMACIÓN -->
+    <section id="estrategia" class="py-14 sm:py-20 bg-steel-900/50 border-t border-cold/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="card-industrial sheen-host rounded-2xl p-6 sm:p-8 reveal">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span class="font-display text-[11px] uppercase tracking-[0.2em] text-copper font-semibold">
+                Formación y aprendizaje
+              </span>
+              <h3 class="font-display font-bold text-2xl text-cold mt-1">
+                Dónde me formé y qué sigo estudiando
+              </h3>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 flex-1 lg:max-w-4xl">
+              <div class="border-l-2 border-copper pl-4">
+                <p class="text-sm font-semibold text-cold">Universidad de La Salle</p>
+                <p class="text-xs text-cold/62 mt-0.5">Téc. Auxiliar en Publicidad y Ventas</p>
+              </div>
+              <div class="border-l-2 border-cold/30 pl-4">
+                <p class="text-sm font-semibold text-cold">Anthropic Education</p>
+                <p class="text-xs text-cold/62 mt-0.5">Certificación Claude 101 (IA)</p>
+              </div>
+              <div class="border-l-2 border-copper/60 pl-4">
+                <p class="text-sm font-semibold text-cold">Webflow y Marketing Digital</p>
+                <p class="text-xs text-cold/62 mt-0.5">Diseño responsivo y e-commerce</p>
+              </div>
+              <div class="border-l-2 border-cold/30 pl-4">
+                <p class="text-sm font-semibold text-cold">Colegio Virgen de la Peña</p>
+                <p class="text-xs text-cold/62 mt-0.5">Bachiller Académico · Énfasis Comercial</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACTO -->
+    <section id="contacto" class="py-16 sm:py-24 bg-steel-900/40 border-t border-cold/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 reveal">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-px bg-copper"></span>
+              <span class="font-display text-xs uppercase tracking-[0.2em] text-copper font-semibold">
+                Conversemos
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-cold tracking-tight">
+              Hablemos sin afán
+            </h2>
+            <p class="mt-3 text-cold/70 text-sm sm:text-base leading-relaxed">
+              Si quieres vender o buscar un carro bien revisado en Bogotá, hacerle buenas fotos o Reels a tu marca, armar algo en madera o montar una página web bien pensada, déjame un mensaje y conversamos.
+            </p>
+
+            <div class="mt-7 space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-steel-800 border border-cold/15 flex items-center justify-center text-copper shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[11px] font-display uppercase tracking-wider text-cold/50">Dónde ando</p>
+                  <p class="text-sm sm:text-base text-cold font-medium mt-0.5">Bogotá D.C., Colombia</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-steel-800 border border-cold/15 flex items-center justify-center text-copper shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[11px] font-display uppercase tracking-wider text-cold/50">Correo</p>
+                  <a href="mailto:contacto@juanruizgarcia.com" class="text-sm sm:text-base text-cold hover:text-copper transition-colors font-medium mt-0.5 block break-all">
+                    contacto@juanruizgarcia.com
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-steel-800 border border-cold/15 flex items-center justify-center text-copper shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[11px] font-display uppercase tracking-wider text-cold/50">En lo que ando</p>
+                  <p class="text-sm text-cold/80 mt-0.5">@origenyalquimia · BDP · El Garaje Cultural</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal" style="transition-delay: 100ms;">
+            <div class="card-industrial sheen-host rounded-2xl p-5 sm:p-8 relative overflow-hidden">
+              <div class="light-bar-6000k absolute top-0 left-0 right-0"></div>
+              <form id="contact-form" novalidate class="space-y-4 sm:space-y-5">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="nombre" class="block text-xs font-display uppercase tracking-wider text-cold/70 mb-2">¿Cómo te llamas? *</label>
+                    <input
+                      type="text"
+                      id="nombre"
+                      name="nombre"
+                      placeholder="Ej. Carlos Gómez"
+                      class="w-full px-4 py-3 rounded-xl bg-titan/85 border border-cold/15 text-cold placeholder:text-cold/30 text-sm focus:outline-none focus:border-copper transition-colors"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="correo" class="block text-xs font-display uppercase tracking-wider text-cold/70 mb-2">Tu correo *</label>
+                    <input
+                      type="email"
+                      id="correo"
+                      name="correo"
+                      placeholder="nombre@correo.com"
+                      class="w-full px-4 py-3 rounded-xl bg-titan/85 border border-cold/15 text-cold placeholder:text-cold/30 text-sm focus:outline-none focus:border-copper transition-colors"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="motivo" class="block text-xs font-display uppercase tracking-wider text-cold/70 mb-2">¿Sobre qué quieres hablar?</label>
+                  <select
+                    id="motivo"
+                    name="motivo"
+                    class="w-full px-4 py-3 rounded-xl bg-titan/85 border border-cold/15 text-cold text-sm focus:outline-none focus:border-copper transition-colors"
+                  >
+                    <option value="web">Montar una página web (Webflow / Antigravity)</option>
+                    <option value="reels">Hacer videos o Reels (a pulso o con IA)</option>
+                    <option value="vehiculos">Comprar, vender o fotografiar un carro</option>
+                    <option value="madera">Piezas en madera o algo con Garaje Cultural</option>
+                    <option value="eventos">Cubrir un evento o feria</option>
+                    <option value="otro">Otro proyecto o tomarnos un café y charlar</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="mensaje" class="block text-xs font-display uppercase tracking-wider text-cold/70 mb-2">Cuéntame un poco *</label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="4"
+                    placeholder="Qué carro, marca, web o idea traes en mente..."
+                    class="w-full px-4 py-3 rounded-xl bg-titan/85 border border-cold/15 text-cold placeholder:text-cold/30 text-sm focus:outline-none focus:border-copper transition-colors resize-none"
+                    required
+                  ></textarea>
+                </div>
+
+                <div id="form-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-copper text-titan font-display font-semibold text-sm uppercase tracking-wider hover:bg-copper-light active:scale-[0.98] transition-all shadow-copper-glow"
+                >
+                  <span>Mandar mensaje</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-cold/10 bg-titan py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cold/50 text-center sm:text-left">
+      <p>© 2026 Juan Steven Ruiz García · Bogotá D.C., Colombia</p>
+      <p class="font-display tracking-wider uppercase text-cold/40">
+        Webflow · Antigravity · <span class="text-copper">El Garaje Cultural</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Barra Inferior Fija para Pulgar en Celulares -->
+  <nav
+    aria-label="Navegación móvil rápida"
+    class="md:hidden fixed bottom-0 inset-x-0 z-50 bottom-nav-glass"
+  >
+    <div class="grid grid-cols-5 h-16 px-1">
+      <a href="#inicio" data-nav="inicio" class="bottom-nav-link is-active flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-cold/65 active:scale-95 transition-transform">
+        <span class="bn-pill px-3 py-1 rounded-full border border-transparent transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+          </svg>
+        </span>
+        <span>Inicio</span>
+      </a>
+      <a href="#portafolio" data-nav="portafolio" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-cold/65 active:scale-95 transition-transform">
+        <span class="bn-pill px-3 py-1 rounded-full border border-transparent transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+          </svg>
+        </span>
+        <span>Fotos</span>
+      </a>
+      <a href="#reels" data-nav="reels" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-cold/65 active:scale-95 transition-transform">
+        <span class="bn-pill px-3 py-1 rounded-full border border-transparent transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+          </svg>
+        </span>
+        <span>Reels</span>
+      </a>
+      <a href="#desarrollo-web" data-nav="desarrollo-web" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-cold/65 active:scale-95 transition-transform">
+        <span class="bn-pill px-3 py-1 rounded-full border border-transparent transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+          </svg>
+        </span>
+        <span>Web &amp; IA</span>
+      </a>
+      <a href="#contacto" data-nav="contacto" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-cold/65 active:scale-95 transition-transform">
+        <span class="bn-pill px-3 py-1 rounded-full border border-transparent transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25" />
+          </svg>
+        </span>
+        <span>Hablemos</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- MODAL LIGHTBOX UNIVERSAL -->
+  <div
+    id="gallery-modal"
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-6 bg-titan/92 backdrop-blur-lg"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div id="modal-panel" class="relative w-full max-w-4xl card-industrial rounded-2xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <button
+        id="modal-close"
+        aria-label="Cerrar detalle"
+        class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-titan/85 border border-cold/25 text-cold flex items-center justify-center hover:border-copper hover:text-copper active:scale-95 transition-all"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-media-wrap" class="relative bg-titan flex items-center justify-center overflow-hidden min-h-[240px] max-h-[60vh]">
+        <img id="modal-img" src="" alt="" class="max-h-[60vh] w-auto max-w-full object-contain transition-opacity duration-200" />
+        <button
+          id="modal-prev"
+          aria-label="Foto anterior"
+          class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-titan/80 border border-cold/20 text-cold flex items-center justify-center hover:border-copper hover:text-copper active:scale-95 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <button
+          id="modal-next"
+          aria-label="Siguiente foto"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-titan/80 border border-cold/20 text-cold flex items-center justify-center hover:border-copper hover:text-copper active:scale-95 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto border-t border-cold/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span id="modal-tag" class="font-display text-[11px] uppercase tracking-[0.18em] text-copper font-semibold"></span>
+          <div class="flex items-center gap-3 text-[11px] font-display text-cold/50">
+            <span id="modal-year"></span>
+            <span id="modal-counter" class="hidden text-cold/75 bg-steel-800 px-2 py-0.5 rounded"></span>
+          </div>
+        </div>
+        <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-cold"></h3>
+        <p id="modal-desc" class="mt-2 text-sm text-cold/74 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VIDEO EXPANDIDO -->
+  <div
+    id="video-modal"
+    class="fixed inset-0 z-[75] hidden items-center justify-center p-3 sm:p-6 bg-titan/95 backdrop-blur-lg"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vmodal-title"
+  >
+    <div class="relative w-full max-w-3xl card-industrial rounded-2xl overflow-hidden shadow-2xl max-h-[94vh] flex flex-col">
+      <button
+        id="vmodal-close"
+        aria-label="Cerrar video"
+        class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-titan/90 border border-cold/25 text-cold flex items-center justify-center hover:border-copper hover:text-copper active:scale-95 transition-all"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="bg-titan flex items-center justify-center max-h-[68vh] overflow-hidden">
+        <video
+          id="vmodal-player"
+          controls
+          playsinline
+          preload="metadata"
+          class="max-h-[68vh] w-auto max-w-full bg-black"
+        ></video>
+      </div>
+
+      <div class="p-4 sm:p-6 border-t border-cold/10">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span id="vmodal-badge" class="text-[10px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded font-semibold"></span>
+          <span id="vmodal-tool" class="text-[11px] font-display text-cold/55"></span>
+        </div>
+        <h3 id="vmodal-title" class="font-display font-bold text-lg sm:text-xl text-cold"></h3>
+        <p id="vmodal-desc" class="mt-1.5 text-xs sm:text-sm text-cold/72 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // DATOS REALES EN VOZ COTIDIANA DE JUAN STEVEN ("VOZ LA 76")
+    // =====================================================
+    const GALLERY_ITEMS = [
+      // --- CARROS Y DETAILING (11) ---
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Foto automotriz',
+        year: 'Rally 93 · Bogotá',
+        title: 'Porsche 911 GT3 RS Weissach',
+        short: 'El contraste del azul eléctrico y el caliper amarillo metido entre verde puro.',
+        desc: 'La saqué en el Rally 93 y la trabajé en Lightroom sin recargarla. Me gusta cómo el alerón del paquete Weissach y el freno amarillo saltan de una frente al verde.',
+        img: './assets/img/veh-gt3rs-rally93.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Autos 93 · Atardecer',
+        year: 'Golden Hour · Bogotá',
+        title: 'Corvette C7 Z06 en Autos 93',
+        short: 'Justo cuando caía la tarde y los cuatro escapes se robaban la foto.',
+        desc: 'Esta la tomé en Autos 93 esperando la luz dorada de las cinco. La idea era mostrar toda la presencia trasera del Z06 y cómo encaja con la vitrina sin parecer foto de catálogo frío.',
+        img: './assets/img/veh-corvette-autos93.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Foto de noche',
+        year: 'Autos 93 · Bogotá',
+        title: 'Ford Mustang GT S650 de noche',
+        short: 'Neón del local, stops encendidos y brillo limpio en la carrocería.',
+        desc: 'De noche cambia todo el carácter de un carro. Esta la pensé directo para redes: aprovechar el letrero de Autos 93 atrás y dejar que el rojo y los reflejos hagan el resto.',
+        img: './assets/img/veh-mustang-nocturno.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Luz 6000K',
+        year: 'Estudio · Concepto',
+        title: 'BMW M2 Competition bajo luz fría',
+        short: 'Barras LED 6000K, agua en movimiento y el reflejo clavado en el piso.',
+        desc: 'Esta estética resume mucho de lo que me gusta: luz fría limpia, piso oscuro y cero ruido alrededor para que cada línea del carro hable sola.',
+        img: './assets/img/veh-bmwm2-6000k.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Detailing en serio',
+        year: 'Autos 93 · Acabado',
+        title: 'Brillo espejo sobre un BMW',
+        short: 'Aquí se ve clarito si un carro sí tiene buena corrección o solo cera rápida.',
+        desc: 'En los reflejos rectos sobre el capó no hay forma de hacer trampa: si hay rayas o neblina se nota de inmediato. Cuando la pintura queda así, hasta la foto más sencilla se ve brutal.',
+        img: './assets/img/veh-detailing-bmw93.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'El patio real',
+        year: 'Autos 93 · 2025',
+        title: 'Así acomodábamos el patio en Autos 93',
+        short: 'Mustang, BMW Z4, Porsche Boxster y Audi TT puestos con intención.',
+        desc: 'Parte de ser Jefe de Patio es que el local provoque entrar desde la calle. Ordenar colores, alinear frentes y cuidar el aseo cambia totalmente cómo te recibe un comprador.',
+        img: './assets/img/veh-curaduria-patio93.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Entrada de vitrina',
+        year: 'Autos 93 · Bogotá',
+        title: 'Porsche Cayman rojo en la puerta',
+        short: 'Dobles salidas al centro, piedra clara y el reflejo en el vidrio.',
+        desc: 'Busqué un encuadre derechito y sobrio aprovechando el pórtico y la bandera de Autos 93 para darle pinta de portada sin complicar la toma.',
+        img: './assets/img/veh-cayman-autos93.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Clásico en Bogotá',
+        year: 'Serie E30',
+        title: 'BMW E30 Coupé frente a ladrillo',
+        short: 'Perfil limpio de los 80, rines BBS y ladrillo bogotano atrás.',
+        desc: 'Hay carros que no pasan de moda. Le tomé el perfil completo sin adornos para que las líneas cuadradas del E30 se roben toda la atención.',
+        img: './assets/img/veh-bmw-e30.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Clásico en sala',
+        year: 'Serie 8 · E31',
+        title: 'BMW Serie 8 E31 bajo arcos cálidos',
+        short: 'Guardabarros rojo y rin M jugando con la luz curva del techo.',
+        desc: 'Cuando un clásico cae en un buen espacio arquitectónico, la foto se arma sola. Solo esperé el ángulo donde la línea del techo acompañara la del carro.',
+        img: './assets/img/veh-bmw-e31-serie8.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'En la calle',
+        year: 'Bogotá D.C. · 2026',
+        title: 'Porsche 911 Carrera Cabriolet',
+        short: 'Capota vinotinto y blanco perla en una esquina cualquiera de Bogotá.',
+        desc: 'No siempre hace falta un estudio. Esta configuración tan poco común se veía increíble con los colores de los edificios de fondo y me tocó frenar a sacarla.',
+        img: './assets/img/veh-porsche-911-bogota.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'vehiculos',
+        label: 'Carros',
+        tag: 'Pareja de pista',
+        year: 'Autos 93 · 2025',
+        title: 'Dúo Porsche 911 en patio',
+        short: 'Uno llamativo en Acid Green y otro sobrio en plata, frente a frente.',
+        desc: 'Un ángulo movido para darle energía al patio y mostrar que dos versiones del mismo ícono pueden tener personalidades totalmente opuestas.',
+        img: './assets/img/veh-porsche-duo93.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+
+      // --- EVENTOS Y FERIAS (5) ---
+      {
+        category: 'eventos',
+        label: 'Eventos',
+        tag: 'Rodada Sabana',
+        year: 'Sabana de Bogotá',
+        title: 'Rodada Ferrari con el cielo encendido',
+        short: '296 GTB, F8 Tributo, 488 Pista y 360 alineados antes de salir.',
+        desc: 'Un día de rodada en la Sabana con varios Ferrari juntos. Incliné el encuadre para meter toda la fila y agarrar la fuerza de las nubes antes de que arrancaran.',
+        img: './assets/img/evt-ferrari-rodada.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'eventos',
+        label: 'Eventos',
+        tag: 'Día de exhibición',
+        year: 'Track & Club',
+        title: 'Ferrari 812 Superfast #948',
+        short: 'Toma bajita en pradera destacando el número y el largo del capó V12.',
+        desc: 'Bajé la cámara casi al pasto para que el 812 se viera imponente contra el cielo gris, cuidando que el rojo y los calipers amarillos no se apagaran.',
+        img: './assets/img/evt-ferrari-812.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'eventos',
+        label: 'Eventos',
+        tag: 'Paisaje + motor',
+        year: 'Cundinamarca',
+        title: 'Mercedes-AMG GT Roadster en la Sabana',
+        short: 'Un V8 biturbo con las montañas y la laguna de fondo.',
+        desc: 'De esas tardes grises típicas de Cundinamarca que al principio asustan para hacer fotos, pero terminan dando la mejor atmósfera dramática.',
+        img: './assets/img/evt-amg-gt-sabana.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'eventos',
+        label: 'Eventos',
+        tag: 'Feria en vivo',
+        year: 'ExpoCafé 2026 · Corferias',
+        title: 'ExpoCafé 2026 · Máquinas y oficio',
+        short: 'Registro en pleno piso de feria viendo equipos nuevos de extracción.',
+        desc: 'Me fui a caminar ExpoCafé en Corferias para registrar de cerca molinos digitales, barras de prueba y hacia dónde se está moviendo el café de especialidad en Colombia.',
+        img: './assets/img/evt-expocafe-barista.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'eventos',
+        label: 'Eventos',
+        tag: 'Feria de marca',
+        year: 'Origen & Alquimia',
+        title: 'Trío de cafés Suárez en exhibición',
+        short: 'Wush Wush, Caturra y Geisha montados con luz cálida para temporada de feria.',
+        desc: 'Cuando uno presenta cafés de origen, el empaque y la luz cuentan la mitad de la historia. Aquí organizamos los tres lotes para que se antojen de probar.',
+        img: './assets/img/evt-feria-origenes.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+
+      // --- ARTE Y LA 76 (6) ---
+      {
+        category: 'arte',
+        label: 'Arte',
+        tag: 'Retrato creativo',
+        year: 'Instalación inmersiva',
+        title: 'Foto Pop-Art 2D/3D · Concepto “IA”',
+        short: 'Un cuarto ilustrado en blanco y negro partido por un chorro azul 3D.',
+        desc: 'Me encanta salir del carro de vez en cuando y jugar con arte e iluminación distinta. Aquí aproveché la simetría de la instalación y el contraste fuerte del color.',
+        img: './assets/img/art-popart-ia.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'arte',
+        label: 'Arte',
+        tag: 'Hecho a mano',
+        year: 'Origen & Alquimia',
+        title: 'Cajas hexagonales pintadas a mano',
+        short: 'Ilustración botánica y fauna colombiana sobre madera junto a prensa francesa.',
+        desc: 'Arte de verdad mezclado con café real. Son piezas que no se esconden en una alacena: se quedan en la mesa como parte de la decoración.',
+        img: './assets/img/art-cajas-pintadas.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'arte',
+        label: 'Arte',
+        tag: 'Detalle de galería',
+        year: 'ExpoCafé 2026',
+        title: 'Café Geisha enmarcado como una obra',
+        short: 'Una bolsa de Nariño iluminada dentro de un marco antiguo como pieza de museo.',
+        desc: 'La vi en ExpoCafé y me encantó la idea: cuando algo tiene origen real y trabajo detrás, se muestra con el mismo respeto que un cuadro.',
+        img: './assets/img/art-nicho-cafe-marco.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'arte',
+        label: 'La 76',
+        tag: 'Concepto en San Felipe',
+        year: 'Calle 76 # 20C-08',
+        title: 'Fachada de El Garaje Cultural · La 76',
+        short: 'Así nos imaginamos la esquina abierta: portón plegable, madera y café.',
+        desc: 'La hicimos tomando como base el local real de la 76. La meta es sencilla: que pases por el semáforo, te llame el aroma del café y entres sin que nadie te presione a comprar nada.',
+        img: './assets/img/garaje-fachada-la76.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'arte',
+        label: 'La 76',
+        tag: 'Interior del espacio',
+        year: '125 m² · San Felipe',
+        title: 'Tres carros en línea y barbería en cristal',
+        short: 'Luz 6000K, terrazo original, nogal y vidrio templado en la misma casa.',
+        desc: 'Un local distinto a la compraventa fría de siempre: mientras alistamos o fotografiamos carros en la izquierda, al otro lado vibra la barbería en cristal con café recién hecho.',
+        img: './assets/img/garaje-interior-la76.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'arte',
+        label: 'La 76',
+        tag: 'Distribución real',
+        year: 'Planta 2D · 125 m²',
+        title: 'Plano real de cómo reparte La 76',
+        short: 'Respetando columnas, pórtico de gres rojo y acceso libre al segundo piso.',
+        desc: 'Aquí está la carpintería mental aterrizada en metros: 52 m² para el carril de carros, 18 m² para la barra curva de café, 21 m² para barbería y 14 m² para conversar tratos de frente.',
+        img: './assets/img/garaje-plano-2d.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+
+      // --- MADERA HECHA A MANO (3) ---
+      {
+        category: 'madera',
+        label: 'Madera',
+        tag: 'Carpintería para café',
+        year: 'Filo Bonito · Salento',
+        title: 'Estación barista en madera + V60 en nogal',
+        short: 'Un mueble sencillo y cálido para tener el café y los vasos siempre en su sitio.',
+        desc: 'Esta estación en madera la armamos pensando en convertir cualquier rincón de la casa en un pequeño ritual: dos niveles, madera clara y base en nogal para el V60.',
+        img: './assets/img/mad-estacion-filobonito.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'madera',
+        label: 'Madera',
+        tag: 'Piezas talladas',
+        year: 'Edición especial',
+        title: 'Estación de madera y detalles tallados',
+        short: 'Estrellas y arbolitos hechos en madera acompañando molino y filtrados.',
+        desc: 'Me gusta cuando la veta real de la madera es protagonista. Nada de plásticos brillosos: piezas que dan calor de hogar y se envejecen bien.',
+        img: './assets/img/mad-estacion-tallados.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        category: 'madera',
+        label: 'Madera',
+        tag: 'Barra en 3D',
+        year: 'La 76 · Origen & Alquimia',
+        title: 'Barra curva en planos seriados de madera',
+        short: 'Costillas en nogal debajo de mármol negro modeladas para la esquina de la 76.',
+        desc: 'La barra que recibe apenas entras al local: planos seriados de madera que le dan textura y calidez al mármol negro y al resto del concreto.',
+        img: './assets/img/mad-barra-seriada.jpg',
+        ratio: 'aspect-[4/3]',
+      },
+    ];
+
+    const REELS_ITEMS = [
+      // --- CON IA (5) ---
+      {
+        type: 'ia',
+        badge: 'CON IA',
+        tool: 'HyperFrames · Voz Neural · Escape',
+        title: 'BMW M3 E30 vs. M3 G80',
+        desc: '200 HP contra 530 HP: lo armé con pantalla dividida, datos en vivo hechos por código, sonido real de los dos motores y voz colombiana generada con IA.',
+        src: './assets/video/ia-bmw-e30-vs-g80.mp4',
+        poster: './assets/posters/ia-bmw-e30-vs-g80.jpg',
+        orientation: 'vertical',
+        duration: '1:03',
+      },
+      {
+        type: 'ia',
+        badge: 'CON IA',
+        tool: 'HyperFrames · AutoStudio Pro',
+        title: 'Kia Sportage Revolution 2.0L',
+        desc: 'Por qué sigue volando en el mercado de usados en Bogotá: subtítulos dinámicos, ficha técnica real y el cambio a placa negra SR en golden hour.',
+        src: './assets/video/ia-kia-sportage-viral.mp4',
+        poster: './assets/posters/ia-kia-sportage-viral.jpg',
+        orientation: 'vertical',
+        duration: '0:59',
+      },
+      {
+        type: 'ia',
+        badge: 'CON IA',
+        tool: 'HyperFrames · Historia',
+        title: 'Origen & Alquimia · 01 Ruta',
+        desc: 'Una historia corta que cruza estética de carretera al atardecer con café y cacao de origen, renderizada directo desde HTML y CSS.',
+        src: './assets/video/ia-origen-alquimia-ruta.mp4',
+        poster: './assets/posters/ia-origen-alquimia-ruta.jpg',
+        orientation: 'vertical',
+        duration: '0:42',
+      },
+      {
+        type: 'ia',
+        badge: 'CON IA',
+        tool: 'Google Flow · Veo VFX',
+        title: 'Bronco armándose en carretera',
+        desc: 'Una prueba visual con IA generativa: una Bronco clásica que se ensambla andando mientras cae el sol detrás de Monserrate.',
+        src: './assets/video/ia-car-transformation.mp4',
+        poster: './assets/posters/ia-car-transformation.jpg',
+        orientation: 'vertical',
+        duration: '0:08',
+      },
+      {
+        type: 'ia',
+        badge: 'CON IA',
+        tool: 'Motion IA · Café y madera',
+        title: 'Café Suárez Caturra en barra',
+        desc: 'Una toma de bolsa sobre madera rústica a la que le sumamos humo y texto flotante SCA 85.5+ con movimiento generado por IA.',
+        src: './assets/video/ia-cafe-madera-motion.mp4',
+        poster: './assets/posters/ia-cafe-madera-motion.jpg',
+        orientation: 'vertical',
+        duration: '0:04',
+      },
+
+      // --- A PULSO Y CÁMARA REAL (6) ---
+      {
+        type: 'normal',
+        badge: 'A PULSO',
+        tool: 'CapCut · Toma real Bogotá',
+        title: 'Kia Sportage · SAY_AUTOSBOGOTA',
+        desc: 'Grabada en la calle en Bogotá y cortada a mano en CapCut para mostrar la camioneta como es, con la identidad de vitrina.',
+        src: './assets/video/norm-capcut-1009.mp4',
+        poster: './assets/posters/norm-capcut-1009.jpg',
+        orientation: 'vertical',
+        duration: '1:01',
+      },
+      {
+        type: 'normal',
+        badge: 'A PULSO',
+        tool: 'CapCut · Historia sensorial',
+        title: 'Origen & Alquimia · La tierra',
+        desc: 'Edición tranquila y cercana con cortes a pulso: plano cerrado de cereza de café en manos del productor y texto que respira.',
+        src: './assets/video/norm-capcut-cafe.mp4',
+        poster: './assets/posters/norm-capcut-cafe.jpg',
+        orientation: 'vertical',
+        duration: '0:56',
+      },
+      {
+        type: 'normal',
+        badge: 'A PULSO',
+        tool: 'Google Vids · Comercial 9:16',
+        title: 'Comercial Sportage Revolution',
+        desc: 'Un video vertical más comercial con talento frente al carro en pleno cielo bogotano, listo para pauta y mensajes directos.',
+        src: './assets/video/norm-sportage-comercial.mp4',
+        poster: './assets/posters/norm-sportage-comercial.jpg',
+        orientation: 'vertical',
+        duration: '1:14',
+      },
+      {
+        type: 'normal',
+        badge: 'A PULSO',
+        tool: 'Video de producto · Madera',
+        title: 'Estación barista en casa',
+        desc: 'Reel para mostrar en segundos cómo cambia el rincón del café cuando organizas tus métodos en un buen mueble de madera.',
+        src: './assets/video/norm-estacion-madera.mp4',
+        poster: './assets/posters/norm-estacion-madera.jpg',
+        orientation: 'vertical',
+        duration: '0:35',
+      },
+      {
+        type: 'normal',
+        badge: 'EN VIVO',
+        tool: 'Cámara en mano · ExpoCafé',
+        title: 'Paseo real por ExpoCafé 2026',
+        desc: 'Sin trucos ni IA: un pedacito real de lo que se vio en Corferias con productores de Cundinamarca y sus exhibidores en madera.',
+        src: './assets/video/norm-expocafe-vivo.mp4',
+        poster: './assets/posters/norm-expocafe-vivo.jpg',
+        orientation: 'vertical',
+        duration: '0:07',
+      },
+      {
+        type: 'normal',
+        badge: 'EN VIVO',
+        tool: 'Recorrido 16:9 · Calle 76',
+        title: 'Caminando el local real en La 76',
+        desc: 'Video horizontal en primera persona recorriendo el local real en San Felipe para mostrar el espacio tal cual antes de meter obra.',
+        src: './assets/video/norm-hub-san-felipe.mp4',
+        poster: './assets/posters/norm-hub-san-felipe.jpg',
+        orientation: 'landscape',
+        duration: '0:38',
+      },
+    ];
+
+    const DOCS_ITEMS = [
+      {
+        ext: 'PPTX',
+        area: 'Carros Colombia',
+        title: 'El Nuevo Mercado Automotriz Colombiano',
+        desc: 'Qué está pasando con híbridos, eléctricos, usados y cómo se mueve la venta hoy en el país.',
+        href: './assets/docs/mercado-automotriz-colombia.pptx',
+      },
+      {
+        ext: 'PDF',
+        area: 'Estudio BPD',
+        title: 'Investigación de Mercado BPD',
+        desc: 'Quién nos compra, qué le da miedo al negociar un usado y cómo nos ganamos la confianza.',
+        href: './assets/docs/investigacion-mercado-bpd.pdf',
+      },
+      {
+        ext: 'PDF',
+        area: 'Ventas',
+        title: 'Historia de Ventas BPD',
+        desc: 'Cómo pasamos de vender un carro más a contar su historia completa y cerrar sin presiones.',
+        href: './assets/docs/historia-ventas-bpd.pdf',
+      },
+      {
+        ext: 'PDF',
+        area: 'Visual',
+        title: 'AutoVisual Studio · Dossier',
+        desc: 'La propuesta visual para que cualquier carro se vea a nivel de vitrina antes de la cita.',
+        href: './assets/docs/autovisual-studio-dossier.pdf',
+      },
+      {
+        ext: 'PDF',
+        area: 'Redes',
+        title: 'Plan de Marketing y Cronograma',
+        desc: 'Calendario semanal de ideas, pilares de contenido y pasos para mover redes con orden.',
+        href: './assets/docs/plan-marketing-autovisual.pdf',
+      },
+      {
+        ext: 'PDF',
+        area: 'Café',
+        title: 'Botanical Coffee Alchemy',
+        desc: 'Catálogo visual contando los orígenes, métodos de filtrado y la historia detrás de cada taza.',
+        href: './assets/docs/botanical-coffee-alchemy.pdf',
+      },
+      {
+        ext: 'PDF',
+        area: 'Cacao',
+        title: 'Alquimia del Cacao',
+        desc: 'Presentación sobre el cacao puro de Samaná y San Cristóbal, origen y forma de prepararlo.',
+        href: './assets/docs/alquimia-del-cacao.pdf',
+      },
+      {
+        ext: 'PDF',
+        area: 'Estrategia',
+        title: 'Plan de Marketing Tayrona Fit',
+        desc: 'Cómo ordenar el mensaje, el contenido en video y el embudo para atraer clientes reales.',
+        href: './assets/docs/estrategia-marketing-tayrona.pdf',
+      },
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // 1. Renderizar Galería (25 piezas)
+      const galleryGrid = document.getElementById('gallery-grid');
+      GALLERY_ITEMS.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'gallery-item card-industrial sheen-host rounded-2xl overflow-hidden cursor-pointer group flex flex-col active:scale-[0.98]';
+        card.dataset.category = item.category;
+        card.dataset.index = String(idx);
+        card.dataset.tilt = 'true';
+
+        const badgeClass =
+          item.category === 'madera'
+            ? 'bg-olive-dark/90 border-olive-light/45 text-cold'
+            : item.category === 'arte'
+              ? 'bg-steel-900/90 border-cold/25 text-cold'
+              : 'bg-titan/85 border-copper/40 text-copper-light';
+
+        card.innerHTML = `
+          <div class="relative ${item.ratio} overflow-hidden bg-steel-800">
+            <img
+              src="${item.img}"
+              alt="${item.title}"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-titan/85 via-titan/15 to-transparent"></div>
+            <span class="absolute top-3 left-3 text-[10px] font-display uppercase tracking-widest px-2.5 py-1 rounded-md backdrop-blur border ${badgeClass} font-semibold">
+              ${item.label}
+            </span>
+            <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-titan/75 border border-cold/20 text-cold/85 flex items-center justify-center opacity-90 group-hover:border-copper group-hover:text-copper transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+              </svg>
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <p class="text-[10px] font-display uppercase tracking-[0.16em] text-cold/45">${item.year}</p>
+            <h3 class="mt-1 font-display font-semibold text-base sm:text-lg text-cold group-hover:text-copper-light transition-colors leading-snug">
+              ${item.title}
+            </h3>
+            <p class="mt-1.5 text-xs text-cold/65 line-clamp-2 leading-relaxed">
+              ${item.short}
+            </p>
+          </div>
+        `;
+        galleryGrid.appendChild(card);
+      });
+
+      // 2. Renderizar Reels (11 videos)
+      const reelsGrid = document.getElementById('reels-grid');
+      const allVideos = [];
+
+      REELS_ITEMS.forEach((reel, idx) => {
+        const isIA = reel.type === 'ia';
+        const card = document.createElement('article');
+        card.className = `reel-card card-industrial sheen-host rounded-2xl overflow-hidden flex flex-col shrink-0 w-[82vw] max-w-[300px] sm:max-w-[320px] md:w-auto md:max-w-none snap-center ${
+          isIA ? 'border-copper/30' : 'border-cold/15'
+        }`;
+        card.dataset.reelType = reel.type;
+        card.dataset.reelIndex = String(idx);
+
+        const badgeStyles = isIA
+          ? 'bg-copper text-titan font-bold shadow-copper-glow'
+          : 'bg-cold text-titan font-bold';
+
+        const videoFit = reel.orientation === 'landscape' ? 'object-contain bg-titan' : 'object-cover bg-titan';
+
+        card.innerHTML = `
+          <div class="relative aspect-[9/16] bg-titan overflow-hidden group">
+            <video
+              playsinline
+              preload="none"
+              poster="${reel.poster}"
+              src="${reel.src}"
+              class="reel-video w-full h-full ${videoFit}"
+            ></video>
+
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-titan/85 to-transparent"></div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-titan/92 to-transparent"></div>
+
+            <!-- Badges + Ecualizador en vivo -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[9px] font-display uppercase tracking-[0.14em] px-2 py-1 rounded-md ${badgeStyles}">
+                  ${reel.badge}
+                </span>
+                <span class="eq-wrap hidden px-2 py-1 rounded-md bg-titan/85 border border-copper/50 items-center gap-1.5">
+                  <span class="eq-indicator"><span></span><span></span><span></span></span>
+                </span>
+              </div>
+              <span class="text-[10px] font-display px-2 py-0.5 rounded bg-titan/80 border border-cold/20 text-cold/85">
+                ${reel.orientation === 'landscape' ? '16:9 · ' : ''}${reel.duration}
+              </span>
+            </div>
+
+            <!-- Play/Pause central -->
+            <button
+              type="button"
+              class="reel-play-btn absolute inset-0 flex items-center justify-center z-10 focus:outline-none"
+              aria-label="Reproducir o pausar ${reel.title}"
+            >
+              <span class="play-icon w-14 h-14 rounded-full bg-titan/75 backdrop-blur border border-cold/30 text-cold flex items-center justify-center shadow-xl transition-transform duration-200 hover:scale-108 active:scale-95">
+                <svg class="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Controles inferiores -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 z-20">
+              <button
+                type="button"
+                class="reel-mute-btn w-9 h-9 rounded-full bg-titan/80 backdrop-blur border border-cold/20 text-cold flex items-center justify-center hover:border-copper active:scale-95 transition-all"
+                aria-label="Silenciar o activar audio"
+              >
+                <svg class="icon-vol-on w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                </svg>
+                <svg class="icon-vol-off w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="reel-expand-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-titan/80 backdrop-blur border border-cold/20 text-[10px] font-display uppercase tracking-wider text-cold hover:border-copper hover:text-copper-light active:scale-95 transition-all"
+                aria-label="Abrir video en grande"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+                <span>Ver grande</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col">
+            <p class="text-[10px] font-display uppercase tracking-[0.14em] ${isIA ? 'text-copper-light' : 'text-cold/55'}">
+              ${reel.tool}
+            </p>
+            <h3 class="mt-1 font-display font-semibold text-base text-cold leading-snug">${reel.title}</h3>
+            <p class="mt-1.5 text-xs text-cold/65 leading-relaxed line-clamp-3">${reel.desc}</p>
+          </div>
+        `;
+
+        const video = card.querySelector('.reel-video');
+        const playBtn = card.querySelector('.reel-play-btn');
+        const playIcon = card.querySelector('.play-icon');
+        const eqWrap = card.querySelector('.eq-wrap');
+        const muteBtn = card.querySelector('.reel-mute-btn');
+        const iconOn = card.querySelector('.icon-vol-on');
+        const iconOff = card.querySelector('.icon-vol-off');
+        const expandBtn = card.querySelector('.reel-expand-btn');
+
+        allVideos.push({ video, playIcon, eqWrap });
+
+        const pauseOthers = (current) => {
+          allVideos.forEach((entry) => {
+            if (entry.video !== current && !entry.video.paused) {
+              entry.video.pause();
+            }
+          });
+        };
+
+        playBtn.addEventListener('click', () => {
+          if (video.paused) {
+            pauseOthers(video);
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+
+        video.addEventListener('play', () => {
+          playIcon.classList.add('opacity-0', 'pointer-events-none');
+          eqWrap.classList.remove('hidden');
+          eqWrap.classList.add('inline-flex');
+        });
+        video.addEventListener('pause', () => {
+          playIcon.classList.remove('opacity-0', 'pointer-events-none');
+          eqWrap.classList.add('hidden');
+          eqWrap.classList.remove('inline-flex');
+        });
+        video.addEventListener('ended', () => {
+          playIcon.classList.remove('opacity-0', 'pointer-events-none');
+          eqWrap.classList.add('hidden');
+          eqWrap.classList.remove('inline-flex');
+        });
+
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          iconOn.classList.toggle('hidden', video.muted);
+          iconOff.classList.toggle('hidden', !video.muted);
+        });
+
+        expandBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pauseOthers(null);
+          openVideoModal(reel);
+        });
+
+        reelsGrid.appendChild(card);
+      });
+
+      // 3. Renderizar Documentos (8 reales)
+      const docsGrid = document.getElementById('docs-grid');
+      DOCS_ITEMS.forEach((doc) => {
+        const isPptx = doc.ext === 'PPTX';
+        const el = document.createElement('a');
+        el.href = doc.href;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.className = 'card-industrial sheen-host rounded-2xl p-5 flex flex-col group active:scale-[0.98]';
+        el.dataset.tilt = 'true';
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <span class="text-[10px] font-display uppercase tracking-widest px-2 py-0.5 rounded font-semibold ${
+              isPptx
+                ? 'bg-copper/20 text-copper-light border border-copper/40'
+                : 'bg-steel-700 text-cold border border-cold/15'
+            }">
+              ${doc.ext}
+            </span>
+            <span class="text-[10px] font-display uppercase tracking-wider text-cold/45">${doc.area}</span>
+          </div>
+          <h3 class="font-display font-semibold text-base text-cold group-hover:text-copper-light transition-colors leading-snug">
+            ${doc.title}
+          </h3>
+          <p class="mt-2 text-xs text-cold/65 leading-relaxed flex-1">${doc.desc}</p>
+          <div class="mt-4 pt-3 border-t border-cold/8 flex items-center justify-between text-xs font-display uppercase tracking-wider text-copper group-hover:text-copper-light">
+            <span>Abrir archivo</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </div>
+        `;
+        docsGrid.appendChild(el);
+      });
+
+      // 4. Menú móvil superior
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      const toggleMenu = () => {
+        const willOpen = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden', willOpen);
+        menuIconClose.classList.toggle('hidden', !willOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+      };
+      mobileMenuBtn.addEventListener('click', toggleMenu);
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+        });
+      });
+
+      // 5. Scroll-spy para barra inferior móvil
+      const bottomLinks = document.querySelectorAll('.bottom-nav-link');
+      const spySections = ['inicio', 'portafolio', 'reels', 'desarrollo-web', 'contacto']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              bottomLinks.forEach((a) => {
+                a.classList.toggle('is-active', a.dataset.nav === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
+      );
+      spySections.forEach((sec) => spyObserver.observe(sec));
+
+      // 6. Texto rotativo dinámico en Hero
+      const rotator = document.getElementById('hero-rotator');
+      const phrases = [
+        'luz 6000K y detailing',
+        'madera hecha a mano',
+        'videos a pulso y con IA',
+        'webs en Webflow y Antigravity',
+      ];
+      let phraseIdx = 0;
+      if (!prefersReducedMotion && rotator) {
+        setInterval(() => {
+          rotator.classList.add('is-switching');
+          setTimeout(() => {
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            rotator.textContent = phrases[phraseIdx];
+            rotator.classList.remove('is-switching');
+          }, 280);
+        }, 2800);
+      }
+
+      // 7. Contadores animados (easeOutCubic)
+      const counters = document.querySelectorAll('.counter');
+      const runCounter = (el) => {
+        const target = Number(el.dataset.target || 0);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        if (prefersReducedMotion) {
+          el.textContent = `${prefix}${target}${suffix}`;
+          return;
+        }
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              runCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counters.forEach((c) => counterObserver.observe(c));
+
+      // 8. Reveal al hacer scroll
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // 9. Spotlight + Micro-inclinación 3D (Desktop) & Barrido Rim-Light (Móvil)
+      const dynamicCards = document.querySelectorAll('.card-industrial');
+      if (!prefersReducedMotion) {
+        if (isFinePointer) {
+          dynamicCards.forEach((card) => {
+            const allowTilt = card.dataset.tilt === 'true';
+            card.addEventListener('pointermove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              card.style.setProperty('--mx', `${x}px`);
+              card.style.setProperty('--my', `${y}px`);
+              if (allowTilt) {
+                const px = (x / rect.width - 0.5) * 2;
+                const py = (y / rect.height - 0.5) * 2;
+                card.style.transform = `perspective(900px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg) translateY(-3px)`;
+              }
+            });
+            card.addEventListener('pointerleave', () => {
+              if (allowTilt) card.style.transform = '';
+            });
+          });
+        } else {
+          // Celulares: destello diagonal automático cuando entran en pantalla
+          const sheenObserver = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('sheen-active');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.35 }
+          );
+          document.querySelectorAll('.sheen-host').forEach((el) => sheenObserver.observe(el));
+        }
+      }
+
+      // 10. Scroll-linked: Barra superior láser + Timeline viva + Impulso Marquee
+      const progressBar = document.getElementById('scroll-progress');
+      const timelineWrap = document.getElementById('timeline-wrapper');
+      const timelineFill = document.getElementById('timeline-fill');
+      const timelineNodes = document.querySelectorAll('.timeline-node');
+      const marqueeTrack = document.getElementById('marquee-track');
+      let lastScrollY = window.scrollY;
+      let marqueeResetTimer = null;
+      let rafPending = false;
+
+      const updateScrollFX = () => {
+        rafPending = false;
+        const y = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(Math.max((y / docH) * 100, 0), 100) : 0;
+        if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
+
+        // Llenado de línea de tiempo viva
+        if (timelineWrap && timelineFill) {
+          const rect = timelineWrap.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const total = rect.height;
+          const passed = vh * 0.65 - rect.top;
+          const tPct = total > 0 ? Math.min(Math.max((passed / total) * 100, 0), 100) : 0;
+          timelineFill.style.height = `${tPct.toFixed(2)}%`;
+
+          timelineNodes.forEach((node) => {
+            const nr = node.getBoundingClientRect();
+            node.classList.toggle('is-lit', nr.top + nr.height / 2 < vh * 0.68);
+          });
+        }
+
+        // Reacción sutil de velocidad del marquee al scroll
+        if (!prefersReducedMotion && marqueeTrack) {
+          const speed = Math.abs(y - lastScrollY);
+          if (speed > 2) {
+            const dur = Math.max(11, 28 - Math.min(speed * 0.35, 16));
+            marqueeTrack.style.animationDuration = `${dur.toFixed(1)}s`;
+            clearTimeout(marqueeResetTimer);
+            marqueeResetTimer = setTimeout(() => {
+              marqueeTrack.style.animationDuration = '28s';
+            }, 320);
+          }
+        }
+        lastScrollY = y;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(updateScrollFX);
+          }
+        },
+        { passive: true }
+      );
+      updateScrollFX();
+
+      // 11. Comparador Antes / Después + auto-demo suave
+      const baSlider = document.getElementById('ba-slider');
+      const baAfterWrap = document.getElementById('ba-after-wrap');
+      const baDivider = document.getElementById('ba-divider');
+      const baHandle = document.getElementById('ba-handle');
+      const baBeforeImg = document.getElementById('ba-img-before');
+      const baAfterImg = document.getElementById('ba-img-after');
+      const baCaption = document.getElementById('ba-caption');
+      const baTabs = document.querySelectorAll('.ba-tab');
+      const baSection = document.getElementById('autostudio-lab');
+
+      const BA_CASES = {
+        x6m: {
+          before: './assets/img/ba-x6m-before.jpg',
+          after: './assets/img/ba-x6m-after.jpg',
+          beforeAlt: 'Antes: BMW X6 M en toma exterior cruda',
+          afterAlt: 'Después: BMW X6 M en estudio con luz 6000K y cobre',
+          caption:
+            '<strong class="text-cold">BMW X6 M Competition:</strong> Así pasa de un parqueadero gris nublado a un estudio industrial <span class="text-copper">Terminal Titan</span> con luz fría 6000K y acentos en cobre.',
+        },
+        sedan: {
+          before: './assets/img/ba-sedan-before.jpg',
+          after: './assets/img/ba-sedan-after.jpg',
+          beforeAlt: 'Antes: Sedán urbano con reflejo duro en calle',
+          afterAlt: 'Después: Sedán deportivo en showroom limpio',
+          caption:
+            '<strong class="text-cold">Sedán de calle a vitrina:</strong> Quitamos distracciones urbanas y reflejos duros para que la foto invite de una a preguntar y agendar cita.',
+        },
+      };
+
+      const setBaPosition = (val) => {
+        baAfterWrap.style.clipPath = `inset(0 0 0 ${val}%)`;
+        baDivider.style.left = `${val}%`;
+        baHandle.style.left = `${val}%`;
+      };
+
+      let baDemoCancelled = false;
+      const cancelBaDemo = () => {
+        baDemoCancelled = true;
+      };
+      baSlider.addEventListener('pointerdown', cancelBaDemo, { passive: true });
+      baSlider.addEventListener('touchstart', cancelBaDemo, { passive: true });
+      baSlider.addEventListener('input', (e) => {
+        cancelBaDemo();
+        setBaPosition(e.target.value);
+      });
+      setBaPosition(50);
+
+      // Auto-demo una sola vez al entrar en pantalla (50 → 32 → 68 → 50)
+      if (!prefersReducedMotion && baSection) {
+        const baObs = new IntersectionObserver(
+          (entries, obs) => {
+            if (!entries[0].isIntersecting) return;
+            obs.disconnect();
+            const keyframes = [
+              { to: 32, dur: 650 },
+              { to: 68, dur: 900 },
+              { to: 50, dur: 650 },
+            ];
+            let step = 0;
+            let fromVal = 50;
+            const runStep = () => {
+              if (baDemoCancelled || step >= keyframes.length) return;
+              const { to, dur } = keyframes[step];
+              const start = performance.now();
+              const frame = (now) => {
+                if (baDemoCancelled) return;
+                const p = Math.min((now - start) / dur, 1);
+                const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+                const cur = fromVal + (to - fromVal) * eased;
+                baSlider.value = String(cur);
+                setBaPosition(cur);
+                if (p < 1) {
+                  requestAnimationFrame(frame);
+                } else {
+                  fromVal = to;
+                  step++;
+                  setTimeout(runStep, 120);
+                }
+              };
+              requestAnimationFrame(frame);
+            };
+            setTimeout(runStep, 350);
+          },
+          { threshold: 0.45 }
+        );
+        baObs.observe(baSection);
+      }
+
+      baTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          cancelBaDemo();
+          const key = tab.dataset.baCase;
+          const data = BA_CASES[key];
+          if (!data) return;
+          baTabs.forEach((t) => {
+            t.classList.remove('active', 'bg-copper', 'text-titan', 'font-semibold');
+            t.classList.add('border', 'border-cold/15', 'bg-steel-800/80', 'text-cold/75', 'font-medium');
+          });
+          tab.classList.add('active', 'bg-copper', 'text-titan', 'font-semibold');
+          tab.classList.remove('border', 'border-cold/15', 'bg-steel-800/80', 'text-cold/75', 'font-medium');
+          baBeforeImg.src = data.before;
+          baBeforeImg.alt = data.beforeAlt;
+          baAfterImg.src = data.after;
+          baAfterImg.alt = data.afterAlt;
+          baCaption.innerHTML = data.caption;
+          baSlider.value = '50';
+          setBaPosition(50);
+        });
+      });
+
+      // 12. Filtros de Galería con animación en cascada (stagger)
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const galleryCards = Array.from(document.querySelectorAll('.gallery-item'));
+
+      const applyGalleryFilter = (filter) => {
+        filterBtns.forEach((b) => {
+          const isMatch = b.dataset.filter === filter;
+          b.classList.toggle('bg-copper', isMatch);
+          b.classList.toggle('text-titan', isMatch);
+          b.classList.toggle('font-semibold', isMatch);
+          b.classList.toggle('border', !isMatch);
+          b.classList.toggle('border-cold/15', !isMatch);
+          b.classList.toggle('bg-steel-800/80', !isMatch);
+          b.classList.toggle('text-cold/75', !isMatch);
+          b.classList.toggle('font-medium', !isMatch);
+        });
+        let order = 0;
+        galleryCards.forEach((card) => {
+          const show = filter === 'todos' || card.dataset.category === filter;
+          card.classList.remove('filter-enter');
+          card.classList.toggle('is-hidden', !show);
+          if (show && !prefersReducedMotion) {
+            card.style.setProperty('--stagger', `${Math.min(order * 35, 360)}ms`);
+            void card.offsetWidth;
+            card.classList.add('filter-enter');
+            order++;
+          }
+        });
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyGalleryFilter(btn.dataset.filter));
+      });
+      document.querySelectorAll('.quick-jump').forEach((link) => {
+        link.addEventListener('click', () => {
+          const f = link.dataset.quickFilter;
+          if (f) applyGalleryFilter(f);
+        });
+      });
+
+      // 13. Filtros de Reels con cascada (Con IA vs A pulso)
+      const reelFilterBtns = document.querySelectorAll('.reel-filter-btn');
+      const reelCards = Array.from(document.querySelectorAll('.reel-card'));
+
+      reelFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.reelFilter;
+          reelFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-copper', active);
+            b.classList.toggle('text-titan', active);
+            b.classList.toggle('font-semibold', active);
+            if (!active) {
+              b.classList.add('border', 'font-medium');
+              if (b.dataset.reelFilter === 'ia') {
+                b.classList.add('border-copper/35', 'bg-copper/10', 'text-copper-light');
+              } else {
+                b.classList.add('border-cold/20', 'bg-steel-800/80', 'text-cold/80');
+              }
+            } else {
+              b.classList.remove('border', 'border-copper/35', 'bg-copper/10', 'text-copper-light', 'border-cold/20', 'bg-steel-800/80', 'text-cold/80');
+            }
+          });
+
+          let order = 0;
+          reelCards.forEach((card) => {
+            const v = card.querySelector('video');
+            if (v && !v.paused) v.pause();
+            const show = filter === 'todos' || card.dataset.reelType === filter;
+            card.classList.remove('filter-enter');
+            card.classList.toggle('is-hidden', !show);
+            if (show && !prefersReducedMotion) {
+              card.style.setProperty('--stagger', `${Math.min(order * 40, 280)}ms`);
+              void card.offsetWidth;
+              card.classList.add('filter-enter');
+              order++;
+            }
+          });
+          reelsGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        });
+      });
+
+      // 14. Lightbox Universal (Galería + Capturas Web)
+      const modal = document.getElementById('gallery-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalPrev = document.getElementById('modal-prev');
+      const modalNext = document.getElementById('modal-next');
+      const modalImg = document.getElementById('modal-img');
+      const modalTag = document.getElementById('modal-tag');
+      const modalYear = document.getElementById('modal-year');
+      const modalCounter = document.getElementById('modal-counter');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalMediaWrap = document.getElementById('modal-media-wrap');
+
+      let activeGalleryList = [];
+      let activeGalleryPos = -1;
+
+      const renderGalleryModalAt = (pos) => {
+        if (pos < 0 || pos >= activeGalleryList.length) return;
+        activeGalleryPos = pos;
+        const item = activeGalleryList[pos];
+        modalImg.style.opacity = '0.35';
+        modalImg.src = item.img;
+        modalImg.alt = item.title;
+        modalImg.onload = () => {
+          modalImg.style.opacity = '1';
+        };
+        modalTag.textContent = item.tag;
+        modalYear.textContent = item.year;
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.desc;
+        modalCounter.textContent = `${pos + 1} / ${activeGalleryList.length}`;
+        modalCounter.classList.remove('hidden');
+        modalPrev.classList.toggle('hidden', activeGalleryList.length <= 1);
+        modalNext.classList.toggle('hidden', activeGalleryList.length <= 1);
+      };
+
+      const openGalleryModalFromIndex = (rawIndex) => {
+        const visibleIndices = galleryCards
+          .filter((c) => !c.classList.contains('is-hidden'))
+          .map((c) => Number(c.dataset.index));
+        activeGalleryList = visibleIndices.map((i) => GALLERY_ITEMS[i]);
+        const pos = visibleIndices.indexOf(rawIndex);
+        renderGalleryModalAt(pos >= 0 ? pos : 0);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const openSingleUiModal = (el) => {
+        activeGalleryList = [];
+        activeGalleryPos = -1;
+        modalImg.style.opacity = '1';
+        modalImg.src = el.dataset.img;
+        modalImg.alt = el.dataset.title;
+        modalTag.textContent = el.dataset.tag;
+        modalYear.textContent = el.dataset.year;
+        modalTitle.textContent = el.dataset.title;
+        modalDesc.textContent = el.dataset.desc;
+        modalCounter.classList.add('hidden');
+        modalPrev.classList.add('hidden');
+        modalNext.classList.add('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeGalleryModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      galleryCards.forEach((card) => {
+        card.addEventListener('click', () => openGalleryModalFromIndex(Number(card.dataset.index)));
+      });
+      document.querySelectorAll('.zoomable-ui').forEach((fig) => {
+        fig.addEventListener('click', () => openSingleUiModal(fig));
+      });
+
+      modalPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeGalleryList.length > 1) {
+          renderGalleryModalAt((activeGalleryPos - 1 + activeGalleryList.length) % activeGalleryList.length);
+        }
+      });
+      modalNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeGalleryList.length > 1) {
+          renderGalleryModalAt((activeGalleryPos + 1) % activeGalleryList.length);
+        }
+      });
+      modalClose.addEventListener('click', closeGalleryModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeGalleryModal();
+      });
+
+      // Swipe táctil en Lightbox
+      let touchStartX = 0;
+      modalMediaWrap.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      modalMediaWrap.addEventListener('touchend', (e) => {
+        if (activeGalleryList.length <= 1) return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) renderGalleryModalAt((activeGalleryPos + 1) % activeGalleryList.length);
+          else renderGalleryModalAt((activeGalleryPos - 1 + activeGalleryList.length) % activeGalleryList.length);
+        }
+      }, { passive: true });
+
+      // 15. Modal de Video Expandido
+      const vmodal = document.getElementById('video-modal');
+      const vmodalClose = document.getElementById('vmodal-close');
+      const vmodalPlayer = document.getElementById('vmodal-player');
+      const vmodalBadge = document.getElementById('vmodal-badge');
+      const vmodalTool = document.getElementById('vmodal-tool');
+      const vmodalTitle = document.getElementById('vmodal-title');
+      const vmodalDesc = document.getElementById('vmodal-desc');
+
+      const openVideoModal = (reel) => {
+        vmodalPlayer.src = reel.src;
+        vmodalPlayer.poster = reel.poster;
+        vmodalBadge.textContent = reel.badge;
+        vmodalBadge.className =
+          reel.type === 'ia'
+            ? 'text-[10px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded font-semibold bg-copper text-titan'
+            : 'text-[10px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded font-semibold bg-cold text-titan';
+        vmodalTool.textContent = reel.tool;
+        vmodalTitle.textContent = reel.title;
+        vmodalDesc.textContent = reel.desc;
+        vmodal.classList.remove('hidden');
+        vmodal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        vmodalPlayer.play().catch(() => {});
+      };
+
+      const closeVideoModal = () => {
+        vmodalPlayer.pause();
+        vmodalPlayer.removeAttribute('src');
+        vmodalPlayer.load();
+        vmodal.classList.add('hidden');
+        vmodal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      vmodalClose.addEventListener('click', closeVideoModal);
+      vmodal.addEventListener('click', (e) => {
+        if (e.target === vmodal) closeVideoModal();
+      });
+
+      // Teclado global
+      document.addEventListener('keydown', (e) => {
+        if (!vmodal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeVideoModal();
+          return;
+        }
+        if (!modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeGalleryModal();
+          else if (e.key === 'ArrowLeft' && activeGalleryList.length > 1) {
+            renderGalleryModalAt((activeGalleryPos - 1 + activeGalleryList.length) % activeGalleryList.length);
+          } else if (e.key === 'ArrowRight' && activeGalleryList.length > 1) {
+            renderGalleryModalAt((activeGalleryPos + 1) % activeGalleryList.length);
+          }
+        }
+      });
+
+      // 16. Formulario de contacto en tono cercano
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      const showFeedback = (msg, ok) => {
+        formFeedback.textContent = msg;
+        formFeedback.className = ok
+          ? 'rounded-xl px-4 py-3 text-sm bg-copper/15 border border-copper/45 text-cold'
+          : 'rounded-xl px-4 py-3 text-sm bg-red-500/15 border border-red-400/45 text-red-200';
+        formFeedback.classList.remove('hidden');
+      };
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value.trim();
+        const correo = document.getElementById('correo').value.trim();
+        const mensaje = document.getElementById('mensaje').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (nombre.length < 2) {
+          showFeedback('Cuéntame primero cómo te llamas.', false);
+          return;
+        }
+        if (!emailRegex.test(correo)) {
+          showFeedback('Revisa el correo que escribiste, parece que le falta algo.', false);
+          return;
+        }
+        if (mensaje.length < 10) {
+          showFeedback('Escríbeme un poquito más (al menos 10 caracteres) para saber bien en qué te puedo ayudar.', false);
+          return;
+        }
+        showFeedback(
+          `¡Listo, ${nombre}! Ya me llegó tu mensaje. Apenas lo revise te escribo con calma desde Bogotá.`,
+          true
+        );
+        contactForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
